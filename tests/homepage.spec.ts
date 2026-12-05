@@ -191,3 +191,18 @@ test("复制部署命令包括启动前的配置步骤", async ({ page, context 
   expect(commands.split("\n").slice(-2)).toEqual(["vi etc/config.yaml", "docker compose up -d"]);
   expect((await page.locator(".term pre").innerText()).replace(/^\$ /gm, "").trim()).toBe(commands);
 });
+
+test("直接请求 favicon.ico 返回可解码的 AIdea 图标", async ({ request, page }) => {
+  const response = await request.get("/favicon.ico");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toMatch(/^image\//);
+  expect(await response.body()).toEqual(readFileSync("public/favicon.ico"));
+  await page.goto("/");
+  const width = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = "/favicon.ico";
+    await image.decode();
+    return image.naturalWidth;
+  });
+  expect(width).toBe(32);
+});

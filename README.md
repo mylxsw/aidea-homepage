@@ -30,38 +30,41 @@ npm test
 
 也可以通过 `CHROMIUM_PATH` 指定本机 Chromium 可执行文件。测试会构建生产版本、启动本地预览，并验证演示交互、平台下载和兼容页面。
 
-## 目录与部署
+## 目录
 
 - `index.html` 包含页面元数据、图标和首屏主题初始化脚本。
 - `src/components/` 实现导航、共享工作区、能力演示、终端和下载引导。
-- `src/data/` 保存模型能力、演示记忆和下载平台数据。
+- `src/data/` 保存模型系列和厂商、演示记忆和下载平台数据。
 - `src/styles/` 保存主题、布局、动画和响应式样式。
-- `public/` 保存三个兼容页面和 Apple Universal Links 配置。
+- `public/` 保存品牌图标、兼容页面、Pages 跳转规则及 Apple Universal Links 配置。
 - `tests/` 保存 Playwright 生产预览测试。
 
-## 合并构建产物到 iaas
+## 发布到 Cloudflare Pages
 
-`ai.aicode.cc` 官网对应 `iaas` 仓库 `dev` 分支的 `server/aliyun-docker/aidea/aidea-download/webroot/`。其中 `app-download/` 是 `aidea.aicode.cc` 的独立站点根目录，包含 `v1.html`，由 iaas 维护。官网的「V1 旧版」直接链接至 `https://aidea.aicode.cc/v1.html`。
+官网 `ai.aicode.cc` 使用已有 Pages 项目 `aidea-homepage`，生产分支是 `main`，上传目录是仓库根目录下的 `dist/`。以下命令使用已登录且有该项目部署权限的 Wrangler。
 
-在本项目根目录执行以下命令。默认两个仓库位于同一父目录；其他布局可先将 `IAAS_REPO` 设为 iaas 本地检出路径。
+### 构建和预览
+
+在待发布提交上执行。测试会重新构建 `dist/`。以下示例使用非生产分支名 `release-preview` 创建 Pages 预览。
 
 ```sh
-(
-  set -eu
-  iaas_repo=${IAAS_REPO:-../iaas}
-  webroot="$iaas_repo/server/aliyun-docker/aidea/aidea-download/webroot"
-  test "$(git -C "$iaas_repo" branch --show-current)" = dev
-  test -d "$webroot/app-download"
-  npm run build
-  test ! -e dist/app-download
-
-  rsync -r --checksum --itemize-changes \
-    --exclude='/app-download/' \
-    --include='/index.html' --include='/assets/***' \
-    --include='/privacy-policy.html' --include='/terms-user.html' --include='/zhihuiguo.html' \
-    --include='/.well-known/' --include='/.well-known/apple-app-site-association' \
-    --exclude='*' dist/ "$webroot/"
-)
+npm ci
+npm test
+npx wrangler pages deploy dist --project-name aidea-homepage --branch release-preview
 ```
 
-该命令仅将列出的官网文件合并进本地 webroot。目标中已有的其他页面、独立站点及其他 `.well-known/` 文件均会保留。Apple Universal Links 配置应通过 HTTPS 在原路径返回 HTTP 200 和 `application/json`。
+打开 Wrangler 返回的预览 URL，核对首页、模型菜单、下载入口和兼容路径。直接访问 `/favicon.ico` 应返回 AIdea 图像；`/.well-known/apple-app-site-association` 应返回 HTTP 200 和 `application/json`。
+
+### 生产发布与回退
+
+预览通过并获准发布后，用同一份已验证的 `dist/` 发布到生产分支。如果合并后的内容发生变化，重新构建并预览。
+
+```sh
+npx wrangler pages deploy dist --project-name aidea-homepage --branch main
+```
+
+在 `https://ai.aicode.cc` 复核上述路径。需要回退时，在 Cloudflare 控制台进入 **Workers & Pages → aidea-homepage → Deployments**，找到上一个已验证的 **Production** 部署，在操作菜单选择 **Rollback to this deployment** 并确认，然后复核生产域名。[Pages 上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [回退说明](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+
+### 独立下载站
+
+`aidea.aicode.cc` 单独维护，官网构建只包含链接及旧路径跳转。官网「V1 旧版」指向 `https://aidea.aicode.cc/v1.html`；`public/_redirects` 将 `/app-download` 及其子路径转到下载站。历史上的 iaas webroot 与 rsync 流程属于旧源。

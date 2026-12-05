@@ -6,6 +6,8 @@
 
 [设置页](https://github.com/mylxsw/aidea/blob/63288f95718769e5fbdf72e755431c61e2fda72e/lib/page/setting/setting_screen.dart) 和 [登录页](https://github.com/mylxsw/aidea/blob/63288f95718769e5fbdf72e755431c61e2fda72e/lib/page/auth/signin_screen.dart) 直接显示 `assets/app.png`。下载 Android 发布 APK 后，对 `assets/flutter_assets/assets/app.png` 解包取哈希，与标签源文件、主干 `cea454f7b48abd7c484f9afbf559ebfd31cea0fa` 源文件和网站 `public/dist/images/app.png` 一致，均为 `bbbf5bc78ae5248e5a83b231efa0d41cf9e30abc8c55926c9502b6a5dc03fe71`。官网、标签图标、主屏快捷方式及兼容页面共用该路径。
 
+浏览器直接请求的 `/favicon.ico` 也取自同一 `public/dist/images/app.png`，以 Lanczos 缩放至 32 × 32 后编码为 ICO，SHA-256 为 `436607b949cfcbeb0f6514fc765bbb68cabc82684463f499dd6571191ecc4d03`。
+
 ## 模型及接口
 
 本地文件在 `public/brands/`。PNG 和 SVG 保留官方原件，Qwen 和 MiniMax 从官方 ICO 解码为 PNG。白底留白保证深色页面对比。图标用于识别产品，商标归各品牌所有。本次没有引入第三方图标库。
