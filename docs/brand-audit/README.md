@@ -60,8 +60,17 @@
 
 **显示和编码。** AIdea 导航、页脚、下载图位分别为 26、22、56 CSS px，共用 168 px 图。模型选择器、菜单、回答头、角色图位分别为 20、28、22、20 px；模型网格最大 36 px（移动端 32 px），选中或悬停放大至 1.06 倍。116 px 覆盖整个 36 px 图框的 3× 放大尺寸，包括原有内边距。豆包、Qwen、MiniMax 受原件像素数限制，按原尺寸编码。
 
-从表内已核实的原文件用 Chromium Canvas 高质量平滑等比缩小，以 RGBA PNG 为参考，再用 FFmpeg libwebp lossless、compression_level 6 编码。对比原文件、缩放 PNG、无损 WebP 后，九种页面栅格选择了各自更小的无损 WebP。例如 AIdea 的 168 px PNG 为 26165 B，无损 WebP 为 15372 B；有损 Q92 为 4634 B，但会再次量化颜色。回归测试分别比较参考图和派生图每个像素的透明度及可见颜色。
+从表内已核实的原文件用 Chromium Canvas 高质量平滑等比缩小，以 RGBA PNG 为参考，再用 FFmpeg libwebp lossless、compression_level 6 编码。对比原文件、缩放 PNG、无损 WebP 后，九种页面栅格选择了各自更小的无损 WebP。例如 AIdea 的 168 px PNG 为 26165 B，无损 WebP 为 15372 B；有损 Q92 为 4634 B，但会再次量化颜色。最初的回归测试使用浏览器重新缩放原件作逐像素参考。跨平台复测后的验证方法见下节。
 
 **冷缓存浏览器实测。** 在全新 Chromium 上下文分别访问生产首页和本地构建，测量 1440 px（1×、3×）与 390 px（3×）。等图片解码后按 `document.images[].currentSrc` 去重，从 Resource Timing 取 `encodedBodySize`，不计响应头。为使两端 SVG 传输口径一致，本地 HTTP 预览对三个原样 SVG 提供生产站实际返回的 Brotli 响应体；解压字节与构建文件逐一核对。其余图片由构建目录直接提供。三组测量均为 12 个 URL，294985 → 46936 B，节省 248049 B（84.1%）。打开模型菜单后新增 0 B。
 
 **浏览器图标。** 首页和三个兼容页面分别声明 32 px favicon PNG（1781 B）、180 px Apple touch PNG（29494 B），都从同一 AIdea 原件派生。原 favicon 单取为 145130 B，与原首页 AIdea 图片共用 URL；现将 favicon 单取并与页面图按 URL 合并，冷下载合计 294985 → 48717 B。Apple touch 按主屏图标单列，不计入普通首页；直接请求 `/favicon.ico` 仍提供既有 ICO。以上统计排除文档截图、未请求的历史文件和非图片资源。
+
+### 跨平台质量复测
+
+Mac mini 复测发现同一 AIdea 原件在 Chrome Canvas 的 `imageSmoothingQuality="high"` 下重采样后，与候选图的单像素最大差达到 19（旧测试上限 2）。这个选项只指定质量偏好，无法固定各平台、浏览器版本和渲染后端使用的缩放实现。没有证据表明某一特定颜色配置是这次差异的原因。
+
+- 字节基准固定于已审查提交 `4e9254037b93ca5c5786f0389acdc835cdbf4323`。测试通过 HTTP 读取正式源文件及 11 个派生文件，分别核对 [SHA-256 清单](../../tests/fixtures/brand-images.json)。即使只有一个边缘像素被改动，候选文件哈希也会变化。
+- 独立的内容验证在浏览器里按原始尺寸解码两张图，读出 sRGB RGBA。测试中的 JavaScript 按像素相交面积，将两者分别积分到同一个 16×16 网格。透明边缘按 alpha 预乘颜色计入。整个流程没有 Canvas 缩放，也没有从候选图反推参考图。
+- 三项指标分别是网格透明度 RMS、逐色道平均绝对误差的最大值、按 Rec.709 权重计算的 sRGB 亮度 RMS，均要求小于 2（0–255 尺度）。后两项逐格比较，保留空间位置。Linux Chromium 上所有文件的三项最大值依次为 1.166、0.809、1.284；这项低频对照验证来源和整体图形，高频细节由候选文件哈希锁定。
+- 在 Linux 或 macOS 项目根目录运行 `npm ci` 后，以 `CHROMIUM_PATH="/使用的浏览器可执行文件" npm test` 复测全部用例。标准 Playwright Chromium 已安装时可直接运行 `npm test`。测试还会检查实际解码、尺寸与 DPR、首页体积、键盘操作及移动端模型菜单。

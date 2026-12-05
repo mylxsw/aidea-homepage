@@ -1,0 +1,79 @@
+[
+  {
+    "source": "/dist/images/app.png",
+    "sourceSHA256": "bbbf5bc78ae5248e5a83b231efa0d41cf9e30abc8c55926c9502b6a5dc03fe71",
+    "file": "aidea-168.webp",
+    "sha256": "1f8d392c1626ed10eff716a0d1bc09ceca04c1c706634451392726ab82d2bd55",
+    "size": 168
+  },
+  {
+    "source": "/dist/images/app.png",
+    "sourceSHA256": "bbbf5bc78ae5248e5a83b231efa0d41cf9e30abc8c55926c9502b6a5dc03fe71",
+    "file": "apple-touch-180.png",
+    "sha256": "c90ae77da841c2e586ee29091b755e75529fd58545003350b3a598260ebe0aab",
+    "size": 180
+  },
+  {
+    "source": "/dist/images/app.png",
+    "sourceSHA256": "bbbf5bc78ae5248e5a83b231efa0d41cf9e30abc8c55926c9502b6a5dc03fe71",
+    "file": "favicon-32.png",
+    "sha256": "df3af48100b021c586316cbce3302cb3c51d873d641931855880acffb1f401c7",
+    "size": 32
+  },
+  {
+    "source": "/brands/claude.png",
+    "sourceSHA256": "733f24f4c52acb15eb0fbded1cf40eb42b4ba8e62b882acac70b6234b50919a8",
+    "file": "claude-116.webp",
+    "sha256": "4abef8e5874e886462f4b62e84369fc1e8d259cd1d70455e8535f6128a0f05f0",
+    "size": 116
+  },
+  {
+    "source": "/brands/doubao.png",
+    "sourceSHA256": "a8dfeb4bda3ac5fd75e91af410996dbfb46a395a79a830079d2f42dcb45baecb",
+    "file": "doubao-76.webp",
+    "sha256": "5f5acf2ef28086265ef453f7c2affb4fda2e2a93a1e89ac2c27b93dfa46f654a",
+    "size": 76
+  },
+  {
+    "source": "/brands/gemini.png",
+    "sourceSHA256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+    "file": "gemini-116.webp",
+    "sha256": "89a8285acdb3fd4d7b6f9f2d88d284daec408012b8fc3533a3efe3925e911ede",
+    "size": 116
+  },
+  {
+    "source": "/brands/grok.jpg",
+    "sourceSHA256": "ee90cd36ece52e8f978655dc273c3d2c93b91e17298f68f67a787d9324716d34",
+    "file": "grok-116.webp",
+    "sha256": "7e4fb749871c07f73ea4d314f2b5649dcb24b56693fcd1b3f6b8d009a4bdb1ac",
+    "size": 116
+  },
+  {
+    "source": "/brands/kimi.png",
+    "sourceSHA256": "6c14f9c3062e953b3ed57ae3e19db931c1c1bba38d4d8d55550544f31d55e469",
+    "file": "kimi-116.webp",
+    "sha256": "8c047597e7bf11c540ab48786ec65a1343be901502c586eae4abc7792812b0d0",
+    "size": 116
+  },
+  {
+    "source": "/brands/minimax.png",
+    "sourceSHA256": "03748eb9fb0bb7d28b52c8d493b9c158a77b5300e71ab2f2adfe2f195ac5bfdb",
+    "file": "minimax-32.webp",
+    "sha256": "c70a073cb7ad786590c66ce45a301773a626f5c0b65820d088b7d5bf65f53055",
+    "size": 32
+  },
+  {
+    "source": "/brands/openrouter.png",
+    "sourceSHA256": "e6ce76bf956ac68569a7b1456fe0310fb9cc22bc1bc0fd8defd5daae099480b8",
+    "file": "openrouter-116.webp",
+    "sha256": "0486363c6d92d80d53b8c7e3358bed81248ad151df4af03b7351a61b600ffc65",
+    "size": 116
+  },
+  {
+    "source": "/brands/qwen.png",
+    "sourceSHA256": "36648f25a85c945c09c3e6fda35c0ccd98eef7e41d15bfbb5a12196c578ec669",
+    "file": "qwen-80.webp",
+    "sha256": "150b96da15cac339aae885c8560fd0ccd39fee3785c21929bd8e0a3b31ddfade",
+    "size": 80
+  }
+]

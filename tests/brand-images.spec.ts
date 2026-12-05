@@ -1,55 +1,82 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
 
-test("品牌派生图可解码，保持原图比例、颜色和透明度", async ({ page, request }) => {
-  const app = "/dist/images/app.png";
-  const original = await request.get(app);
-  expect(createHash("sha256").update(await original.body()).digest("hex")).toBe(
-    "bbbf5bc78ae5248e5a83b231efa0d41cf9e30abc8c55926c9502b6a5dc03fe71",
-  );
+import assets from "./fixtures/brand-images.json" with { type: "json" };
+
+test("品牌原件与候选文件保持已审查字节，透明度、颜色及轮廓一致", async ({ page, request }) => {
   await page.goto("/");
-  const entries: [string, string, number][] = [
-    [app, "aidea-168.webp", 168], [app, "apple-touch-180.png", 180],
-    [app, "favicon-32.png", 32],
-    ["/brands/claude.png", "claude-116.webp", 116],
-    ["/brands/doubao.png", "doubao-76.webp", 76],
-    ["/brands/gemini.png", "gemini-116.webp", 116],
-    ["/brands/grok.jpg", "grok-116.webp", 116],
-    ["/brands/kimi.png", "kimi-116.webp", 116],
-    ["/brands/minimax.png", "minimax-32.webp", 32],
-    ["/brands/openrouter.png", "openrouter-116.webp", 116],
-    ["/brands/qwen.png", "qwen-80.webp", 80],
-  ];
-  for (const [source, file, size] of entries) {
-    const result = await page.evaluate(async ({ source, file, size }) => {
-      async function pixels(url: string) {
+  for (const { source, sourceSHA256, file, sha256, size } of assets) {
+    const derivative = "/brands/" + file;
+    for (const [url, digest] of [[source, sourceSHA256], [derivative, sha256]]) {
+      const response = await request.get(url);
+      expect(response.ok(), url).toBe(true);
+      expect(createHash("sha256").update(await response.body()).digest("hex"), url).toBe(digest);
+    }
+
+    const result = await page.evaluate(async ({ source, derivative }) => {
+      // Read native sRGB pixels. Both images are integrated over the same 16×16
+      // grid in JS; the browser never chooses a resize kernel.
+      async function sample(url: string) {
         const image = new Image();
         image.src = url;
         await image.decode();
+        const width = image.naturalWidth;
+        const height = image.naturalHeight;
         const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = size;
-        const ctx = canvas.getContext("2d")!;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(image, 0, 0, size, size);
-        return { width: image.naturalWidth, height: image.naturalHeight,
-          data: ctx.getImageData(0, 0, size, size).data };
-      }
-      const ref = await pixels(source);
-      const actual = await pixels("/brands/" + file);
-      let maxDelta = 0;
-      for (let i = 0; i < ref.data.length; i += 4) {
-        const alpha = ref.data[i + 3] / 255;
-        for (let c = 0; c < 4; c++) {
-          const weight = c === 3 ? 1 : alpha;
-          maxDelta = Math.max(maxDelta, Math.abs(ref.data[i+c] - actual.data[i+c]) * weight);
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d", { colorSpace: "srgb" })!;
+        ctx.drawImage(image, 0, 0);
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        const cells: number[][] = [];
+        const grid = 16;
+        const area = width * height / (grid * grid);
+        for (let row = 0; row < grid; row++) {
+          const top = row * height / grid, bottom = (row + 1) * height / grid;
+          for (let col = 0; col < grid; col++) {
+            const left = col * width / grid, right = (col + 1) * width / grid;
+            const cell = [0, 0, 0, 0];
+            for (let y = Math.floor(top); y < bottom; y++) {
+              const dy = Math.min(y + 1, bottom) - Math.max(y, top);
+              for (let x = Math.floor(left); x < right; x++) {
+                const dx = Math.min(x + 1, right) - Math.max(x, left);
+                const weight = dx * dy / area;
+                const i = (y * width + x) * 4;
+                const alpha = pixels[i + 3];
+                for (let c = 0; c < 3; c++) cell[c] += weight * pixels[i + c] * alpha / 255;
+                cell[3] += weight * alpha;
+              }
+            }
+            cells.push(cell);
+          }
         }
+        return { width, height, cells };
       }
-      return { width: actual.width, height: actual.height, sourceSize: ref.width, maxDelta };
-    }, { source, file, size });
+      const ref = await sample(source);
+      const actual = await sample(derivative);
+      const channelErrors = [0, 0, 0];
+      let alphaSquared = 0, luminanceSquared = 0;
+      for (const [i, cell] of actual.cells.entries()) {
+        const diff = cell.map((value, c) => value - ref.cells[i][c]);
+        for (let c = 0; c < 3; c++) channelErrors[c] += Math.abs(diff[c]);
+        alphaSquared += diff[3] ** 2;
+        const luminance = 0.2126 * diff[0] + 0.7152 * diff[1] + 0.0722 * diff[2];
+        luminanceSquared += luminance ** 2;
+      }
+      const count = actual.cells.length;
+      return {
+        width: actual.width, height: actual.height, sourceSize: ref.width,
+        alphaRms: Math.sqrt(alphaSquared / count),
+        colorMae: Math.max(...channelErrors) / count,
+        luminanceRms: Math.sqrt(luminanceSquared / count),
+      };
+    }, { source, derivative });
     expect(result.width, file).toBe(size);
     expect(result.height, file).toBe(size);
     expect(result.sourceSize, file).toBeGreaterThanOrEqual(size);
-    expect(result.maxDelta, file).toBeLessThanOrEqual(2);
+    expect(result.alphaRms, file).toBeLessThan(2);
+    expect(result.colorMae, file).toBeLessThan(2);
+    expect(result.luminanceRms, file).toBeLessThan(2);
   }
 });
 
