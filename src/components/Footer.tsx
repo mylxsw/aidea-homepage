@@ -3,7 +3,7 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <a className="brand" href="#top">
-          <img className="logo" src="/dist/images/app.png" alt="" />
+          <img className="logo" src="/brands/aidea-168.webp" alt="" />
           AIdea
         </a>
         <nav aria-label="页脚">

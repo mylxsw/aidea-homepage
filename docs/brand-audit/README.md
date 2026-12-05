@@ -40,3 +40,28 @@
 ## 截图与复核
 
 [screenshots](screenshots/) 含生产站 `before` 和本地构建 `after` 各八张 Chromium PNG。1440 和 390 分别是桌面与移动视口宽度，light/dark 对应主题，menu 为打开菜单后的局部截图，其余为整页。浏览器使用 reduced motion。可依次核对导航与工作区、模型菜单、角色和模型网格、部署示例、下载面板及页脚。浏览器测试覆盖键盘选择与焦点恢复、移动宽度下切换模型、本地资源解码、复制配置步骤和旧页面字节。
+
+## 小图传输复核 · 基线 949c80f
+
+上文记录品牌原件及当时的引用位置。下表记录首页当前使用的派生文件。Vite 将 `public/` 复制到构建目录；旧资源仍可按原 URL 获取，以兼容已缓存的 HTML 和 JS。新文件使用带尺寸的新 URL。没有修改缓存响应头。
+
+| 图位 / 源文件 | 原边长 | 当前文件（public/brands） | 原传输 B | 当前传输 B |
+| --- | ---: | --- | ---: | ---: |
+| AIdea，dist/images/app.png | 512 | aidea-168.webp | 145130 | 15372 |
+| Claude | 192 | claude-116.webp | 4787 | 3536 |
+| Gemini | 512 | gemini-116.webp | 61823 | 4980 |
+| Grok | 512 | grok-116.webp | 28197 | 3506 |
+| 豆包 | 76 | doubao-76.webp | 8740 | 5816 |
+| Qwen | 80 | qwen-80.webp | 1912 | 622 |
+| Kimi | 192 | kimi-116.webp | 21645 | 5360 |
+| MiniMax | 32 | minimax-32.webp | 1656 | 1412 |
+| OpenRouter | 512 | openrouter-116.webp | 16833 | 2070 |
+| DeepSeek / OpenAI / Z.AI | SVG | 原 SVG | 4262 | 4262 |
+
+**显示和编码。** AIdea 导航、页脚、下载图位分别为 26、22、56 CSS px，共用 168 px 图。模型选择器、菜单、回答头、角色图位分别为 20、28、22、20 px；模型网格最大 36 px（移动端 32 px），选中或悬停放大至 1.06 倍。116 px 覆盖整个 36 px 图框的 3× 放大尺寸，包括原有内边距。豆包、Qwen、MiniMax 受原件像素数限制，按原尺寸编码。
+
+从表内已核实的原文件用 Chromium Canvas 高质量平滑等比缩小，以 RGBA PNG 为参考，再用 FFmpeg libwebp lossless、compression_level 6 编码。对比原文件、缩放 PNG、无损 WebP 后，九种页面栅格选择了各自更小的无损 WebP。例如 AIdea 的 168 px PNG 为 26165 B，无损 WebP 为 15372 B；有损 Q92 为 4634 B，但会再次量化颜色。回归测试分别比较参考图和派生图每个像素的透明度及可见颜色。
+
+**冷缓存浏览器实测。** 在全新 Chromium 上下文分别访问生产首页和本地构建，测量 1440 px（1×、3×）与 390 px（3×）。等图片解码后按 `document.images[].currentSrc` 去重，从 Resource Timing 取 `encodedBodySize`，不计响应头。为使两端 SVG 传输口径一致，本地 HTTP 预览对三个原样 SVG 提供生产站实际返回的 Brotli 响应体；解压字节与构建文件逐一核对。其余图片由构建目录直接提供。三组测量均为 12 个 URL，294985 → 46936 B，节省 248049 B（84.1%）。打开模型菜单后新增 0 B。
+
+**浏览器图标。** 首页和三个兼容页面分别声明 32 px favicon PNG（1781 B）、180 px Apple touch PNG（29494 B），都从同一 AIdea 原件派生。原 favicon 单取为 145130 B，与原首页 AIdea 图片共用 URL；现将 favicon 单取并与页面图按 URL 合并，冷下载合计 294985 → 48717 B。Apple touch 按主屏图标单列，不计入普通首页；直接请求 `/favicon.ico` 仍提供既有 ICO。以上统计排除文档截图、未请求的历史文件和非图片资源。

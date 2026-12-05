@@ -64,7 +64,7 @@ export function DownloadSection({
               hidden={os !== p.id}
             >
               <span className="app-ic">
-                <img className="logo" src="/dist/images/app.png" alt="" />
+                <img className="logo" src="/brands/aidea-168.webp" alt="" />
               </span>
               <code>{p.file}</code>
               {p.id === "ios" ? (

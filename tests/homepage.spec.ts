@@ -170,15 +170,15 @@ test("移动端模型菜单使用可加载的本地图标和系列名", async ({
     const option = menu.getByRole("option", { name: new RegExp(family + ".*" + vendor) });
     await expect(option.locator("img")).toHaveAttribute("title", vendor + " 厂商标识");
   }
-  for (const [name, file] of [["GPT", "openai.svg"], ["GLM", "z-ai.svg"], ["豆包", "doubao.png"], ["DeepSeek", "deepseek.svg"], ["Grok", "grok.jpg"]]) {
+  for (const [name, file] of [["GPT", "openai.svg"], ["GLM", "z-ai.svg"], ["豆包", "doubao-76.webp"], ["DeepSeek", "deepseek.svg"], ["Grok", "grok-116.webp"]]) {
     const mark = menu.getByRole("option", { name: new RegExp(name) }).locator("img");
     await expect(mark).toHaveAttribute("src", "/brands/" + file);
     expect(await mark.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   }
   await menu.getByRole("option", { name: /豆包/ }).click();
-  await expect(page.locator(".phone .a-head img")).toHaveAttribute("src", "/brands/doubao.png");
+  await expect(page.locator(".phone .a-head img")).toHaveAttribute("src", "/brands/doubao-76.webp");
   for (const rel of ["icon", "apple-touch-icon"]) {
-    await expect(page.locator('link[rel="' + rel + '"]')).toHaveAttribute("href", "/dist/images/app.png");
+    await expect(page.locator('link[rel="' + rel + '"]')).toHaveAttribute("href", rel === "icon" ? "/brands/favicon-32.png" : "/brands/apple-touch-180.png");
   }
 });
 

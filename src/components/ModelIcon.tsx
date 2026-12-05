@@ -1,14 +1,14 @@
 const icons: Record<string, string> = {
   gpt: "openai.svg",
   glm: "z-ai.svg",
-  claude: "claude.png",
-  grok: "grok.jpg",
-  gemini: "gemini.png",
-  doubao: "doubao.png",
-  qwen: "qwen.png",
-  kimi: "kimi.png",
-  openrouter: "openrouter.png",
-  minimax: "minimax.png",
+  claude: "claude-116.webp",
+  grok: "grok-116.webp",
+  gemini: "gemini-116.webp",
+  doubao: "doubao-76.webp",
+  qwen: "qwen-80.webp",
+  kimi: "kimi-116.webp",
+  openrouter: "openrouter-116.webp",
+  minimax: "minimax-32.webp",
   deepseek: "deepseek.svg",
 };
 
