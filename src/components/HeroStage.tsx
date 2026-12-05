@@ -31,7 +31,7 @@ export function HeroStage() {
     <section className="hero">
       <div className="wrap hero-copy">
         <span className="state">
-          <i className="dp"></i>V3 · 开发中
+          <i className="dp"></i>V3 · 交互演示
         </span>
         <h1>
           你的个人 AI Agent
@@ -130,7 +130,7 @@ export function HeroStage() {
               <div className="bar">
                 <ModelPicker state={state} />
                 <div className="bar-end">
-                  <span className="tag">V3 预览</span>
+                  <span className="tag">V3 演示</span>
                   <span className="ib">
                     <svg>
                       <use href="#i-share" />

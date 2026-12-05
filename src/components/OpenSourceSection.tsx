@@ -1,11 +1,12 @@
 import { Reveal } from "./Reveal";
 import { useState, useEffect, useRef } from "react";
+const commands = "git clone https://github.com/mylxsw/aidea-docker.git\ncd aidea-docker\nvi etc/config.yaml\ndocker compose up -d";
+
 export function OpenSourceSection() {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   async function copy() {
-    const commands = "git clone https://github.com/mylxsw/aidea-docker.git\ncd aidea-docker\ndocker compose up -d";
     try {
       await navigator.clipboard.writeText(commands);
     } catch {
@@ -31,7 +32,7 @@ export function OpenSourceSection() {
         <Reveal as="div" className="oss">
           <div>
             <h2 className="h2">
-              一条命令
+              配置后
               <br />
               私有部署
             </h2>
@@ -90,7 +91,7 @@ export function OpenSourceSection() {
                 <i></i>
                 <i></i>
               </span>
-              <span className="tt">aidea-docker</span>
+              <a className="tt" href="https://github.com/mylxsw/aidea-docker#使用说明">部署说明 ↗</a>
               <button
                 className={copied ? "ib copy done" : "ib copy"}
                 type="button"
@@ -107,24 +108,12 @@ export function OpenSourceSection() {
             </div>
             <pre>
               <code>
-                <span className="tp">$ </span>
-                <span className="tc">git</span>{" "}
-                <span className="ts">clone</span>{" "}
-                <span className="tu">
-                  https://github.com/mylxsw/aidea-docker.git
-                </span>
-                {"\n"}
-                <span className="tp">$ </span>
-                <span className="tc">cd</span>{" "}
-                <span className="tu">aidea-docker</span>
-                {"\n"}
-                <span className="tp">$ </span>
-                <span className="tc">docker</span>{" "}
-                <span className="ts">compose up</span>{" "}
-                <span className="tf">-d</span>
-                {"\n"}
-                <span className="tp">$ </span>
-                <i className="cur"></i>
+                {commands.split("\n").map((line) => (
+                  <span key={line}>
+                    <span aria-hidden="true" className="tp">$ </span>
+                    {line}{"\n"}
+                  </span>
+                ))}
               </code>
             </pre>
           </div>

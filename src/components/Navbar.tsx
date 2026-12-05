@@ -23,9 +23,7 @@ export function Navbar() {
     <header className={stuck ? "nav stuck" : "nav"} id="nav">
       <div className="wrap nav-in">
         <a className="brand" href="#top" aria-label="AIdea 首页">
-          <svg className="logo">
-            <use href="#logo" />
-          </svg>
+          <img className="logo" src="/dist/images/app.png" alt="" />
           AIdea
         </a>
         <nav className="nav-links" aria-label="主导航">

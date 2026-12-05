@@ -1,3 +1,4 @@
+import { ModelIcon } from "./ModelIcon";
 import { useState, useRef, useEffect } from "react";
 import { models } from "../data/models";
 import type { WorkspaceState } from "./useWorkspace";
@@ -71,9 +72,7 @@ export function ModelPicker({ state }: { state: WorkspaceState }) {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <svg className="mlogo">
-          <use href={"#m-" + state.model.id} />
-        </svg>
+        <ModelIcon id={state.model.id} />
         <b>{state.model.name}</b>
         <svg className="chev">
           <use href="#i-chev" />
@@ -92,19 +91,10 @@ export function ModelPicker({ state }: { state: WorkspaceState }) {
               close();
             }}
           >
-            <svg className="mlogo">
-              <use href={"#m-" + m.id} />
-            </svg>
+            <ModelIcon id={m.id} />
             <span className="mi-t">
               <b>{m.name}</b>
               <small>{m.vendor}</small>
-              <span className="mi-g">
-                {m.tags.map((tag) => (
-                  <i key={tag} className={tag === "限免" ? "f" : undefined}>
-                    #{tag}
-                  </i>
-                ))}
-              </span>
             </span>
             <svg className="ck">
               <use href="#i-check" />

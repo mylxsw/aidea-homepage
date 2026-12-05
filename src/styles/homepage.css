@@ -830,20 +830,7 @@ h1 span {
 .mi-t small {
   margin-left: 6px;
   font-size: 12px;
-  color: var(--fg-3);
-}
-.mi-g {
-  display: flex;
-  gap: 7px;
-  margin-top: 2px;
-  font-size: 11px;
-  color: var(--fg-3);
-}
-.mi-g i {
-  font-style: normal;
-}
-.mi-g .f {
-  color: var(--acc-fg);
+  color: var(--fg-2);
 }
 .mi .ck {
   width: 15px;
@@ -2802,4 +2789,17 @@ h1 span {
   box-shadow:
     0 0 0 1.5px var(--acc-line),
     0 0 0 4px var(--acc-soft);
+}
+
+img.mlogo {
+  box-sizing: border-box;
+  object-fit: contain;
+  flex: none;
+  padding: 2px;
+  background: white;
+  border-radius: 20%;
+}
+img.logo {
+  object-fit: contain;
+  border-radius: 20%;
 }

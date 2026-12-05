@@ -1,6 +1,7 @@
+import { ModelIcon } from "./ModelIcon";
 import type { WorkspaceState } from "./useWorkspace";
 export function AgentWorkspace({
-  state: { model, supported, enabled, toggle, steps, setSteps },
+  state: { model, enabled, toggle, steps, setSteps },
   mobile = false,
 }: {
   state: WorkspaceState;
@@ -17,9 +18,7 @@ export function AgentWorkspace({
         <div className="msg-u">把本周三场会议的纪要整理成周报，按老格式。</div>
         <div className="msg-a">
           <div className="a-head">
-            <svg className="mlogo">
-              <use href={"#m-" + model.id} />
-            </svg>
+            <ModelIcon id={model.id} />
             <b>{model.name}</b>
           </div>
           <div className="mem">
@@ -199,22 +198,22 @@ export function AgentWorkspace({
             </div>
           </div>
           <div className="ans">
-            第 49 周周报已生成，结论先行：
+            示例周报 · 第 49 周：
             <ol>
               <li>
                 <div>
-                  V3 Agent 内核进入联调，记忆模块下周提测
+                  下次会议讨论记忆模块的测试方案
                   <sup className="ct">1</sup>
                 </div>
               </li>
               <li>
                 <div>
-                  移动端输入栏改版通过评审<sup className="ct">2</sup>
+                  设计组汇总移动端输入栏反馈<sup className="ct">2</sup>
                 </div>
               </li>
               <li inert={!enabled.search} className="fold f-search">
                 <div>
-                  同类开源项目均未提供一键私有部署<sup className="ct">3</sup>
+                  补充私有部署文档的参考资料<sup className="ct">3</sup>
                 </div>
               </li>
             </ol>
@@ -253,8 +252,7 @@ export function AgentWorkspace({
             type="button"
             aria-label="深度思考"
             data-cap="think"
-            disabled={!supported.think}
-            title={supported.think ? undefined : "当前模型不支持"}
+            title="切换此演示步骤"
             aria-pressed={enabled.think}
             onClick={() => toggle("think")}
           >
@@ -268,8 +266,7 @@ export function AgentWorkspace({
             type="button"
             aria-label="联网搜索"
             data-cap="search"
-            disabled={!supported.search}
-            title={supported.search ? undefined : "当前模型不支持"}
+            title="切换此演示步骤"
             aria-pressed={enabled.search}
             onClick={() => toggle("search")}
           >
@@ -283,8 +280,7 @@ export function AgentWorkspace({
             type="button"
             aria-label="工具"
             data-cap="tools"
-            disabled={!supported.tools}
-            title={supported.tools ? undefined : "当前模型不支持"}
+            title="切换此演示步骤"
             aria-pressed={enabled.tools}
             onClick={() => toggle("tools")}
           >

@@ -64,14 +64,12 @@ export function DownloadSection({
               hidden={os !== p.id}
             >
               <span className="app-ic">
-                <svg className="logo">
-                  <use href="#logo" />
-                </svg>
+                <img className="logo" src="/dist/images/app.png" alt="" />
               </span>
               <code>{p.file}</code>
               {p.id === "ios" ? (
                 <button type="button" className="btn" disabled>
-                  即将发布
+                  暂无下载
                 </button>
               ) : (
                 <a

@@ -5,12 +5,12 @@ test("模型能力与双视角共享状态", async ({ page }) => {
   const win = page.locator(".win"),
     phone = page.locator(".phone");
   for (const [name, search] of [
-    ["GLM", false],
+    ["GLM", true],
     ["豆包", true],
   ] as const) {
     await win.locator(".pk").click();
     await win.getByRole("option", { name: new RegExp(name) }).click();
-    await expect(win.getByRole("button", { name: "深度思考" })).toBeDisabled();
+    await expect(win.getByRole("button", { name: "深度思考" })).toBeEnabled();
     await expect(win.locator("[data-cap=search]")).toHaveAttribute(
       "aria-pressed",
       String(search),
@@ -153,9 +153,39 @@ test("平台首尾键选中面板并移动焦点", async ({ page }) => {
   await page.getByRole("tab", { name: "Web", exact: true }).press("End");
   await expect(page.getByRole("tab", { name: "iOS" })).toBeFocused();
   await expect(
-    page.getByRole("tabpanel").getByRole("button", { name: "即将发布" }),
+    page.getByRole("tabpanel").getByRole("button", { name: "暂无下载" }),
   ).toBeDisabled();
   await page.keyboard.press("Home");
   await expect(page.getByRole("tab", { name: "macOS" })).toBeFocused();
   await expect(page.getByRole("tabpanel")).toContainText("macos.dmg");
+});
+
+test("移动端模型菜单使用可加载的本地图标和系列名", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.locator(".phone .pk").click();
+  const menu = page.locator(".phone [role=listbox]");
+  await expect(menu.getByRole("option")).toHaveCount(10);
+  for (const name of ["GPT", "GLM", "Grok"]) {
+    await expect(menu.getByRole("option", { name: new RegExp(name) }).locator("img")).toHaveCount(0);
+  }
+  for (const [name, file] of [["豆包", "doubao.png"], ["DeepSeek", "deepseek.svg"]]) {
+    const mark = menu.getByRole("option", { name: new RegExp(name) }).locator("img");
+    await expect(mark).toHaveAttribute("src", "/brands/" + file);
+    expect(await mark.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  }
+  await menu.getByRole("option", { name: /豆包/ }).click();
+  await expect(page.locator(".phone .a-head img")).toHaveAttribute("src", "/brands/doubao.png");
+  for (const rel of ["icon", "apple-touch-icon"]) {
+    await expect(page.locator('link[rel="' + rel + '"]')).toHaveAttribute("href", "/dist/images/app.png");
+  }
+});
+
+test("复制部署命令包括启动前的配置步骤", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.getByRole("button", { name: "复制命令" }).click();
+  const commands = await page.evaluate(() => navigator.clipboard.readText());
+  expect(commands.split("\n").slice(-2)).toEqual(["vi etc/config.yaml", "docker compose up -d"]);
+  expect((await page.locator(".term pre").innerText()).replace(/^\$ /gm, "").trim()).toBe(commands);
 });

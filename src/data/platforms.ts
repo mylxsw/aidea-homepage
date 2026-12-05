@@ -8,7 +8,7 @@ export const platforms = [
     file: "aidea-2.0.0-1-android.apk",
   },
   { id: "web", name: "Web", icon: "globe", file: "app.aicode.cc" },
-  { id: "ios", name: "iOS", icon: "phone", file: "App Store" },
+  { id: "ios", name: "iOS", icon: "phone", file: "V2.0 · iOS" },
 ];
 export function detectPlatform() {
   const ua = navigator.userAgent;

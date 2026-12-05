@@ -7,16 +7,6 @@ export function useWorkspace() {
     search: true,
     tools: true,
   });
-  const supported = {
-    think: model.tags.includes("深度思考"),
-    search: model.tags.includes("搜索"),
-    tools: true,
-  };
-  const enabled = {
-    think: preferred.think && supported.think,
-    search: preferred.search && supported.search,
-    tools: preferred.tools,
-  };
   const [steps, setSteps] = useState<Record<string, boolean>>({});
   const [generating, setGenerating] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -35,8 +25,7 @@ export function useWorkspace() {
   return {
     model,
     select,
-    supported,
-    enabled,
+    enabled: preferred,
     toggle,
     steps,
     setSteps,

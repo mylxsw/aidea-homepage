@@ -7,7 +7,7 @@ export function FeaturesBento() {
     <section className="sec" id="features">
       <div className="wrap">
         <Reveal as="h2" className="h2">
-          不只回答，替你完成
+          V3 功能演示
         </Reveal>
         <div className="bento">
           <PlanCard />

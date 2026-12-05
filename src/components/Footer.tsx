@@ -3,9 +3,7 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <a className="brand" href="#top">
-          <svg className="logo">
-            <use href="#logo" />
-          </svg>
+          <img className="logo" src="/dist/images/app.png" alt="" />
           AIdea
         </a>
         <nav aria-label="页脚">

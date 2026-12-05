@@ -1,3 +1,4 @@
+import { ModelIcon } from "./ModelIcon";
 import { Reveal } from "./Reveal";
 import type { CSSProperties } from "react";
 import { useState } from "react";
@@ -24,9 +25,7 @@ export function ModelCard() {
             </i>
             论文润色
             <span className="to">
-              <svg className="mlogo">
-                <use href="#m-claude" />
-              </svg>
+              <ModelIcon id="claude" label="Claude" />
             </span>
           </button>
           <button
@@ -42,9 +41,7 @@ export function ModelCard() {
             </i>
             代码审查
             <span className="to">
-              <svg className="mlogo">
-                <use href="#m-deepseek" />
-              </svg>
+              <ModelIcon id="deepseek" label="DeepSeek" />
             </span>
           </button>
           <button
@@ -59,11 +56,7 @@ export function ModelCard() {
               </svg>
             </i>
             英语陪练
-            <span className="to">
-              <svg className="mlogo">
-                <use href="#m-gpt" />
-              </svg>
-            </span>
+            <span className="to">GPT</span>
           </button>
           <button
             className="role"
@@ -78,9 +71,7 @@ export function ModelCard() {
             </i>
             行程管家
             <span className="to">
-              <svg className="mlogo">
-                <use href="#m-kimi" />
-              </svg>
+              <ModelIcon id="kimi" label="Kimi" />
             </span>
           </button>
         </div>
@@ -99,9 +90,7 @@ export function ModelCard() {
               (m.id === "custom" ? " cu" : "")
             }
           >
-            <svg className="mlogo">
-              <use href={"#m-" + m.id} />
-            </svg>
+            <ModelIcon id={m.id} />
             {m.name}
           </div>
         ))}{" "}
