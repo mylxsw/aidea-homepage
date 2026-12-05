@@ -13,6 +13,7 @@
 | 项目 | 第一方页面或品牌包 | 资产来源 | 本地 SHA-256 |
 | --- | --- | --- | --- |
 | claude | [第一方来源](https://claude.com) | [原件](https://claude.com/icon.png) | `733f24f4c52acb15eb0fbded1cf40eb42b4ba8e62b882acac70b6234b50919a8` |
+| Grok | [Apple Lookup](https://itunes.apple.com/lookup?id=6670324846&country=us) | [发布者图像](https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/14/96/5f149621-d001-96e7-9af4-372ab9319ecf/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg) | `ee90cd36ece52e8f978655dc273c3d2c93b91e17298f68f67a787d9324716d34` |
 | gemini | [第一方来源](https://gemini.google.com) | [原件](https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png) | `5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1` |
 | deepseek | [第一方来源](https://github.com/deepseek-ai/awesome-deepseek-integration/tree/172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7/docs/_logo%20svg) | [原件](https://raw.githubusercontent.com/deepseek-ai/awesome-deepseek-integration/172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7/docs/_logo%20svg/ICON.svg) | `b15083e3cbb398bd35619b758c43adc0a632efccc7e2d69f2481a860862910fe` |
 | qwen | [第一方来源](https://qwen.ai/home) | [原件](https://qwen.ai/favicon.ico) | `36648f25a85c945c09c3e6fda35c0ccd98eef7e41d15bfbb5a12196c578ec669` |
@@ -22,7 +23,7 @@
 | openrouter | [第一方来源](https://openrouter.ai) | [原件](https://openrouter.ai/favicon/glyph.png) | `e6ce76bf956ac68569a7b1456fe0310fb9cc22bc1bc0fd8defd5daae099480b8` |
 
 - GPT 和 GLM 的开发者文档使用 OpenAI 和 Z.AI 品牌。未核实可专指系列的图标，保留系列全名。[OpenAI 模型目录](https://developers.openai.com/api/docs/models) · [Z.AI 文档](https://docs.z.ai/)
-- Grok 产品页和品牌指南触发访问验证，官方 ZIP 在本机返回 403，暂用全名。[品牌指南](https://x.ai/legal/brand-guidelines) · [品牌包](https://data.x.ai/logos/xAI_Grok_Assets.zip)
+- Apple 正式分发记录返回 Grok、X Corp.、`ai.x.GrokApp`、版本 1.4.72。使用 artworkUrl512 的原始 JPEG，视觉核对为黑底银色 Grok 符号。
 - 自定义兼容接口是连接方式，使用文字。OpenRouter 使用其产品页声明的 glyph。
 - 第三方产品页可更新，追溯时请按本地哈希核对。没有将厂商的网页图标解释成对产品集成或商标许可的背书。
 

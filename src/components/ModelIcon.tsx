@@ -1,5 +1,6 @@
 const icons: Record<string, string> = {
   claude: "claude.png",
+  grok: "grok.jpg",
   gemini: "gemini.png",
   doubao: "doubao.png",
   qwen: "qwen.png",

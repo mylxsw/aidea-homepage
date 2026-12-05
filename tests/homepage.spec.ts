@@ -166,10 +166,10 @@ test("移动端模型菜单使用可加载的本地图标和系列名", async ({
   await page.locator(".phone .pk").click();
   const menu = page.locator(".phone [role=listbox]");
   await expect(menu.getByRole("option")).toHaveCount(10);
-  for (const name of ["GPT", "GLM", "Grok"]) {
+  for (const name of ["GPT", "GLM"]) {
     await expect(menu.getByRole("option", { name: new RegExp(name) }).locator("img")).toHaveCount(0);
   }
-  for (const [name, file] of [["豆包", "doubao.png"], ["DeepSeek", "deepseek.svg"]]) {
+  for (const [name, file] of [["豆包", "doubao.png"], ["DeepSeek", "deepseek.svg"], ["Grok", "grok.jpg"]]) {
     const mark = menu.getByRole("option", { name: new RegExp(name) }).locator("img");
     await expect(mark).toHaveAttribute("src", "/brands/" + file);
     expect(await mark.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
