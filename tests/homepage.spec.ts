@@ -206,3 +206,18 @@ test("直接请求 favicon.ico 返回可解码的 AIdea 图标", async ({ reques
   });
   expect(width).toBe(32);
 });
+
+test("桌面和移动首屏同时显示 V3 开发状态与 V2.0 下载入口", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const hero = page.locator(".hero-copy");
+    const status = hero.getByText("V3 · 开发中", { exact: true });
+    const download = hero.getByRole("link", { name: "下载 V2.0", exact: true });
+    for (const item of [status, download]) {
+      await expect(item).toBeVisible();
+      await expect(item).toBeInViewport({ ratio: 1 });
+    }
+    await expect(download).toHaveAttribute("href", "#download");
+  }
+});

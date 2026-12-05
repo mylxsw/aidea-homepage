@@ -31,7 +31,7 @@ export function HeroStage() {
     <section className="hero">
       <div className="wrap hero-copy">
         <span className="state">
-          <i className="dp"></i>V3 · 交互演示
+          <i className="dp"></i>V3 · 开发中
         </span>
         <h1>
           你的个人 AI Agent
