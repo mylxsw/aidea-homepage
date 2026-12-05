@@ -7,6 +7,11 @@ export function ModelPicker({ state }: { state: WorkspaceState }) {
     trigger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
+    box.current
+      ?.querySelector<HTMLButtonElement>(
+        '[role="option"][aria-selected="true"]',
+      )
+      ?.focus({ preventScroll: true });
     function outside(e: PointerEvent) {
       if (!box.current?.contains(e.target as Node)) setOpen(false);
     }
@@ -25,7 +30,38 @@ export function ModelPicker({ state }: { state: WorkspaceState }) {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape") close();
+        if (!open) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          close();
+          return;
+        }
+        const options = Array.from(
+          e.currentTarget.querySelectorAll<HTMLButtonElement>(
+            '[role="option"]',
+          ),
+        );
+        const current = options.indexOf(e.target as HTMLButtonElement);
+        const last = options.length - 1;
+        let next: number;
+        switch (e.key) {
+          case "Home":
+            next = 0;
+            break;
+          case "End":
+            next = last;
+            break;
+          case "ArrowDown":
+            next = current === last ? 0 : current + 1;
+            break;
+          case "ArrowUp":
+            next = current <= 0 ? last : current - 1;
+            break;
+          default:
+            return;
+        }
+        e.preventDefault();
+        options[next].focus();
       }}
     >
       <button
@@ -48,6 +84,7 @@ export function ModelPicker({ state }: { state: WorkspaceState }) {
           <button
             key={m.id}
             role="option"
+            tabIndex={-1}
             className="mi"
             aria-selected={state.model.id === m.id}
             onClick={() => {

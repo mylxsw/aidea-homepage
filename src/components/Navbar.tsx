@@ -6,21 +6,18 @@ export function Navbar() {
     window.addEventListener("scroll", scroll, { passive: true });
     return () => window.removeEventListener("scroll", scroll);
   }, []);
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
-  useEffect(() => {
-    if (!theme) return;
-    document.documentElement.dataset.theme = theme;
+  function toggleTheme() {
+    const root = document.documentElement;
+    const current =
+      root.dataset.theme ??
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
     try {
-      localStorage.setItem("aidea-theme", theme);
+      localStorage.setItem("aidea-theme", next);
     } catch {
       /* Storage may be disabled. */
     }
-  }, [theme]);
-  function toggleTheme() {
-    const current =
-      theme ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    setTheme(current === "dark" ? "light" : "dark");
   }
   return (
     <header className={stuck ? "nav stuck" : "nav"} id="nav">

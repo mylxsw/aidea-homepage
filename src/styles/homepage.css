@@ -317,7 +317,7 @@ svg {
   font-size: 13.5px;
   border-radius: 9px;
 }
-.btn[aria-disabled="true"] {
+.btn:disabled {
   pointer-events: none;
   background: none;
   box-shadow: none;
@@ -573,7 +573,7 @@ h1 span {
 .seg button:hover {
   color: var(--fg);
 }
-.seg button[aria-selected="true"] {
+.seg button[aria-pressed="true"] {
   color: var(--fg);
   background: var(--raise);
   box-shadow:
@@ -2131,7 +2131,7 @@ h1 span {
   background: var(--hover);
   color: var(--fg);
 }
-.role[aria-selected="true"] {
+.role[aria-pressed="true"] {
   color: var(--fg);
   background: var(--raise);
   box-shadow:
@@ -2553,6 +2553,14 @@ h1 span {
   gap: 22px;
   margin-left: auto;
 }
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--fg-3);
+}
+.foot-meta a:hover,
 .foot nav a:hover {
   color: var(--fg);
 }

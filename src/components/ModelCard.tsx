@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { models } from "../data/models";
 export function ModelCard() {
@@ -9,18 +10,14 @@ export function ModelCard() {
         <header className="c-h">
           <h3>主流模型自由切换</h3>
         </header>
-        <div className="roles" role="tablist" aria-label="角色">
+        <div className="roles" role="group" aria-label="角色">
           <button
             className="role"
             type="button"
-            role="tab"
-            aria-selected={role === "claude"}
+            aria-pressed={role === "claude"}
             onClick={() => setRole("claude")}
           >
-            <i
-              className="r-ic"
-              style={{ "--c": "#E0814F" } as React.CSSProperties}
-            >
+            <i className="r-ic" style={{ "--c": "#E0814F" } as CSSProperties}>
               <svg>
                 <use href="#i-pen" />
               </svg>
@@ -35,14 +32,10 @@ export function ModelCard() {
           <button
             className="role"
             type="button"
-            role="tab"
-            aria-selected={role === "deepseek"}
+            aria-pressed={role === "deepseek"}
             onClick={() => setRole("deepseek")}
           >
-            <i
-              className="r-ic"
-              style={{ "--c": "#5B6CF0" } as React.CSSProperties}
-            >
+            <i className="r-ic" style={{ "--c": "#5B6CF0" } as CSSProperties}>
               <svg>
                 <use href="#i-code" />
               </svg>
@@ -57,14 +50,10 @@ export function ModelCard() {
           <button
             className="role"
             type="button"
-            role="tab"
-            aria-selected={role === "gpt"}
+            aria-pressed={role === "gpt"}
             onClick={() => setRole("gpt")}
           >
-            <i
-              className="r-ic"
-              style={{ "--c": "#14A37F" } as React.CSSProperties}
-            >
+            <i className="r-ic" style={{ "--c": "#14A37F" } as CSSProperties}>
               <svg>
                 <use href="#i-voice" />
               </svg>
@@ -79,14 +68,10 @@ export function ModelCard() {
           <button
             className="role"
             type="button"
-            role="tab"
-            aria-selected={role === "kimi"}
+            aria-pressed={role === "kimi"}
             onClick={() => setRole("kimi")}
           >
-            <i
-              className="r-ic"
-              style={{ "--c": "#8B5CF6" } as React.CSSProperties}
-            >
+            <i className="r-ic" style={{ "--c": "#8B5CF6" } as CSSProperties}>
               <svg>
                 <use href="#i-plane" />
               </svg>

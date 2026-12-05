@@ -40,3 +40,5 @@ npm test
 - `tests/` 保存 Playwright 生产预览测试。
 
 将 `dist/` 的全部内容（含隐藏目录）上传至静态服务器的站点根目录。首页使用根路径资源。配置服务器直接提供三个 HTML 页面及 `/.well-known/apple-app-site-association`，后者应通过 HTTPS 返回原始文件、HTTP 200 和 `application/json`。部署时保留线上独立维护的历史入口。
+
+旧二维码和分享链接访问 `/app-download/` 时，由该目录的静态入口跳转至 `/#download`。

@@ -6,9 +6,10 @@ export function AgentWorkspace({
   state: WorkspaceState;
   mobile?: boolean;
 }) {
-  const expanded = (key: string) => steps[key] ?? (key === "files" && !mobile);
+  const expanded = (key: string, current = steps) =>
+    current[key] ?? (key === "files" && !mobile);
   function toggleStep(key: string) {
-    setSteps({ ...steps, [key]: !expanded(key) });
+    setSteps((previous) => ({ ...previous, [key]: !expanded(key, previous) }));
   }
   return (
     <div className="app">
@@ -220,11 +221,7 @@ export function AgentWorkspace({
           </div>
           <div inert={!enabled.tools} className="fold f-tools sh">
             <div>
-              <a
-                className="doc"
-                href="#features"
-                onClick={(e) => e.preventDefault()}
-              >
+              <div className="doc">
                 <span className="doc-th">
                   <i></i>
                   <i></i>
@@ -238,7 +235,7 @@ export function AgentWorkspace({
                 <svg>
                   <use href="#i-ext" />
                 </svg>
-              </a>
+              </div>
             </div>
           </div>
         </div>

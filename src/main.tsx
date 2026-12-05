@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { SvgSprite } from "./components/SvgSprite";
 import { Navbar } from "./components/Navbar";
@@ -12,6 +12,25 @@ import "./styles/homepage.css";
 const preview = new URLSearchParams(location.search).get("wechat") === "1";
 function App() {
   const [guide, setGuide] = useState(preview);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    // Direct links can arrive before React has mounted their fragment target.
+    if (location.hash) {
+      document
+        .getElementById(location.hash.slice(1))
+        ?.scrollIntoView({ behavior: "instant" });
+    }
+  }, []);
+  function openGuide(trigger: HTMLElement) {
+    returnFocus.current = trigger;
+    setGuide(true);
+  }
+  useLayoutEffect(() => {
+    if (!guide) {
+      returnFocus.current?.focus();
+      returnFocus.current = null;
+    }
+  }, [guide]);
   return (
     <>
       <SvgSprite />
@@ -23,7 +42,7 @@ function App() {
           <OpenSourceSection />
           <DownloadSection
             wechat={preview || /MicroMessenger/i.test(navigator.userAgent)}
-            onGuide={() => setGuide(true)}
+            onGuide={openGuide}
           />
         </main>
         <Footer />

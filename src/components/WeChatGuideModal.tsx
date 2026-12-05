@@ -2,11 +2,7 @@ import { useRef, useLayoutEffect } from "react";
 export function WeChatGuideModal({ onClose }: { onClose: () => void }) {
   const button = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
-    const previous = document.activeElement;
     button.current?.focus();
-    return () => {
-      if (previous instanceof HTMLElement) previous.focus();
-    };
   }, []);
   return (
     <div

@@ -62,6 +62,7 @@ export function HeroStage() {
           <div
             className="win"
             inert={mode !== "desktop"}
+            role="region"
             aria-label="AIdea V3 桌面端预览"
           >
             <aside className="side">
@@ -149,6 +150,7 @@ export function HeroStage() {
           <div
             className="phone"
             inert={mode !== "mobile"}
+            role="region"
             aria-label="AIdea V3 移动端预览"
           >
             <div className="ph-screen">
@@ -184,11 +186,10 @@ export function HeroStage() {
           </div>
         </div>
 
-        <div className="seg" role="tablist" aria-label="预览视角">
+        <div className="seg" role="group" aria-label="预览视角">
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === "desktop"}
+            aria-pressed={mode === "desktop"}
             onClick={() => setChoice("desktop")}
           >
             <svg>
@@ -198,8 +199,7 @@ export function HeroStage() {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={mode === "mobile"}
+            aria-pressed={mode === "mobile"}
             onClick={() => setChoice("mobile")}
           >
             <svg>

@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { memories } from "../data/memories";
 export function MemoryCard() {
@@ -36,7 +37,7 @@ export function MemoryCard() {
       <div className="mem-panel">
         {items.map((item, i) => (
           <div
-            key={item.date}
+            key={item.id}
             className={item.deleted ? "mr gone" : "mr"}
             inert={item.deleted}
           >
@@ -44,7 +45,7 @@ export function MemoryCard() {
               <div className="mrow">
                 <i
                   className="md"
-                  style={{ "--c": item.color } as React.CSSProperties}
+                  style={{ "--c": item.color } as CSSProperties}
                 />
                 {editing === i ? (
                   <input
@@ -54,10 +55,16 @@ export function MemoryCard() {
                     defaultValue={item.text}
                     onFocus={(e) => e.target.select()}
                     onBlur={(e) => {
-                      update(i, { text: e.target.value });
+                      if (e.target.value.trim())
+                        update(i, { text: e.target.value });
                       setEditing(null);
                     }}
                     onKeyDown={(e) => {
+                      if (e.nativeEvent.isComposing) return;
+                      if (e.key === "Escape") {
+                        e.currentTarget.value = item.text;
+                        e.currentTarget.blur();
+                      }
                       if (e.key === "Enter") e.currentTarget.blur();
                     }}
                   />

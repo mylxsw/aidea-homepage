@@ -6,7 +6,7 @@ export function DownloadSection({
   onGuide,
 }: {
   wechat: boolean;
-  onGuide: () => void;
+  onGuide: (trigger: HTMLAnchorElement) => void;
 }) {
   const [os, setOS] = useState(detectPlatform);
   return (
@@ -32,17 +32,19 @@ export function DownloadSection({
                 aria-controls={"p-" + p.id}
                 onClick={() => setOS(p.id)}
                 onKeyDown={(e) => {
-                  const delta =
-                    e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-                  if (delta) {
-                    e.preventDefault();
-                    const next =
-                      platforms[
-                        (i + delta + platforms.length) % platforms.length
-                      ].id;
-                    setOS(next);
-                    document.getElementById("t-" + next)?.focus();
-                  }
+                  const last = platforms.length - 1;
+                  const destinations: Record<string, number> = {
+                    Home: 0,
+                    End: last,
+                    ArrowRight: i === last ? 0 : i + 1,
+                    ArrowLeft: i === 0 ? last : i - 1,
+                  };
+                  const index = destinations[e.key];
+                  if (index === undefined) return;
+                  e.preventDefault();
+                  const next = platforms[index].id;
+                  setOS(next);
+                  document.getElementById("t-" + next)?.focus();
                 }}
               >
                 <svg>
@@ -68,9 +70,9 @@ export function DownloadSection({
               </span>
               <code>{p.file}</code>
               {p.id === "ios" ? (
-                <span className="btn" aria-disabled="true">
+                <button type="button" className="btn" disabled>
                   即将发布
-                </span>
+                </button>
               ) : (
                 <a
                   className="btn btn-p"
@@ -83,7 +85,7 @@ export function DownloadSection({
                   onClick={(e) => {
                     if (p.id !== "web" && wechat) {
                       e.preventDefault();
-                      onGuide();
+                      onGuide(e.currentTarget);
                     }
                   }}
                 >

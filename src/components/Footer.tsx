@@ -14,7 +14,10 @@ export function Footer() {
           <a href="zhihuiguo.html">智慧果</a>
           <a href="https://github.com/mylxsw/aidea">GitHub</a>
         </nav>
-        <small>© 2026 AIdea</small>
+        <small className="foot-meta">
+          <span>© 2026 AIdea</span>
+          <a href="https://beian.miit.gov.cn/">鲁ICP备14009006号-1</a>
+        </small>
       </div>
     </footer>
   );
