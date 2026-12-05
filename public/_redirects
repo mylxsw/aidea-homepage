@@ -1,0 +1,9 @@
+/app-download https://aidea.aicode.cc/ 302
+/app-download/* https://aidea.aicode.cc/:splat 302
+/social/github https://github.com/mylxsw 302
+/social/x https://twitter.com/mylxsw 302
+/social/home https://ai.aicode.cc 302
+/social/weibo https://weibo.com/code404 302
+/social/xiaohongshu https://www.xiaohongshu.com/user/profile/63c65968000000002702abcd?xhsshare=CopyLink&appuid=63c65968000000002702abcd&apptime=1696648278 302
+/social/wechat-platform https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA3NTU1NDk4Mg==&action=getalbum&album_id=3204997940193296389&subscene=159&subscene=132&scenenote=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzA3NTU1NDk4Mg%3D%3D%26mid%3D2454663563%26idx%3D1%26sn%3D3b022ff5fe58fad6647afab0ab0e005f%26chksm%3D88d55842bfa2d1543992204644d5a749d7a9da70f998e97d0821ef9ea69476feab1069abf640%26scene%3D132%26exptype%3Dtimeline_recommend_article_extendread_samebiz%23wechat_redirect&nolastread=1#wechat_redirect 302
+/tutorials https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzA3NTU1NDk4Mg==&action=getalbum&album_id=3204997940193296389&subscene=159&subscene=132&scenenote=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzA3NTU1NDk4Mg%3D%3D%26mid%3D2454663563%26idx%3D1%26sn%3D3b022ff5fe58fad6647afab0ab0e005f%26chksm%3D88d55842bfa2d1543992204644d5a749d7a9da70f998e97d0821ef9ea69476feab1069abf640%26scene%3D132%26exptype%3Dtimeline_recommend_article_extendread_samebiz%23wechat_redirect&nolastread=1#wechat_redirect 302
