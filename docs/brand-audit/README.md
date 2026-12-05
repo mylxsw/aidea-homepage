@@ -22,7 +22,8 @@
 | minimax | [第一方来源](https://www.minimax.io) | [原件](https://www.minimax.io/favicon.ico) | `03748eb9fb0bb7d28b52c8d493b9c158a77b5300e71ab2f2adfe2f195ac5bfdb` |
 | openrouter | [第一方来源](https://openrouter.ai) | [原件](https://openrouter.ai/favicon/glyph.png) | `e6ce76bf956ac68569a7b1456fe0310fb9cc22bc1bc0fd8defd5daae099480b8` |
 
-- GPT 和 GLM 的开发者文档使用 OpenAI 和 Z.AI 品牌。未核实可专指系列的图标，保留系列全名。[OpenAI 模型目录](https://developers.openai.com/api/docs/models) · [Z.AI 文档](https://docs.z.ai/)
+- GPT 旁为 OpenAI 厂商标识，保留官方 favicon 的黑白与内置留白。来源为 [OpenAI SVG 原件](https://openai.com/favicon.svg)，SHA-256 为 `ed615b8fd9703863918daae6106396a42926fd167abc1bcad4aca860ff0f7ba6`。[OpenAI 品牌指南](https://openai.com/brand/)
+- GLM 旁为智谱 Z.AI 厂商标识。[GLM-5](https://github.com/zai-org/GLM-5/tree/83c03d317378f86f0a012f7c4cd48b6243c7e69b) 与 [GLM-4.5](https://github.com/zai-org/GLM-4.5/tree/170f20b2c10659008fdbc909d478bc2a75bc3627) README 引用相同的 `resources/logo.svg`，SHA-256 均为 `e60742a0b37f805e654249dedb7b6ca11c785a60a2dd9ae33864668dce217693`。[官方 SVG 原件](https://github.com/zai-org/GLM-5/blob/83c03d317378f86f0a012f7c4cd48b6243c7e69b/resources/logo.svg)
 - Apple 正式分发记录返回 Grok、X Corp.、`ai.x.GrokApp`、版本 1.4.72。使用 artworkUrl512 的原始 JPEG，视觉核对为黑底银色 Grok 符号。
 - 自定义兼容接口是连接方式，使用文字。OpenRouter 使用其产品页声明的 glyph。
 - 第三方产品页可更新，追溯时请按本地哈希核对。没有将厂商的网页图标解释成对产品集成或商标许可的背书。
@@ -31,7 +32,7 @@
 
 - GitHub Release 列表有 macOS DMG、Windows ZIP、Android APK；Windows ZIP 内为安装程序。Web 是独立入口，iOS 无对应发布文件。下载页明确区分 V2.0 下载与 V3 交互演示。
 - V3 工作区只在浏览器内切换示例步骤和模型。已移除按整个系列断言能力、GLM 限免、下周提测及竞品部署结论。
-- 部署仓库要求先修改 `etc/config.yaml`，包括按需要配置提供商凭据。官网展示、复制的命令共用同一字符串，并链接配置说明。本次核对命令与文档，未启动数据库和模型服务。[部署仓库固定版本](https://github.com/mylxsw/aidea-docker/blob/e6857af4983912e5c445d134c3389cb5c13eb21f/README.md)
+- [Compose 配置](https://github.com/mylxsw/aidea-docker/blob/e6857af4983912e5c445d134c3389cb5c13eb21f/docker-compose.yaml) 默认使用 aidea-server 和 aidea-web 的 2.0.0 镜像，V3 为开发预览。部署仓库要求先修改 `etc/config.yaml`，包括按需要配置提供商凭据。官网展示、复制的命令共用同一字符串，并链接配置说明。本次核对命令与文档，未启动数据库和模型服务。[部署仓库固定版本](https://github.com/mylxsw/aidea-docker/blob/e6857af4983912e5c445d134c3389cb5c13eb21f/README.md)
 - 浏览器请求确认项目仓库、2.0.0 发布页、Web、V1、三个兼容说明页、关联文件和旧图标路径返回 200。`/app-download` 转到独立下载站，`/social/github` 转到作者主页。兼容页 Bootstrap 4.0.0 外链返回 CSS。备案入口本机返回 521，保留原官方地址。没有验证登录后功能或运行三个平台的安装程序。
 
 ## 截图与复核

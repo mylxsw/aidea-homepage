@@ -22,7 +22,7 @@ export const models = [
   },
   { id: "qwen", name: "Qwen", vendor: "阿里云" },
   { id: "kimi", name: "Kimi", vendor: "月之暗面" },
-  { id: "glm", name: "GLM", vendor: "智谱" },
+  { id: "glm", name: "GLM", vendor: "智谱 Z.AI" },
   { id: "doubao", name: "豆包", vendor: "字节跳动" },
   {
     id: "minimax",

@@ -56,7 +56,7 @@ export function ModelCard() {
               </svg>
             </i>
             英语陪练
-            <span className="to">GPT</span>
+            <span className="to"><ModelIcon id="gpt" label="GPT · OpenAI" /></span>
           </button>
           <button
             className="role"

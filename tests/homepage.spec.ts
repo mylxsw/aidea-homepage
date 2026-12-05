@@ -166,10 +166,11 @@ test("移动端模型菜单使用可加载的本地图标和系列名", async ({
   await page.locator(".phone .pk").click();
   const menu = page.locator(".phone [role=listbox]");
   await expect(menu.getByRole("option")).toHaveCount(10);
-  for (const name of ["GPT", "GLM"]) {
-    await expect(menu.getByRole("option", { name: new RegExp(name) }).locator("img")).toHaveCount(0);
+  for (const [family, vendor] of [["GPT", "OpenAI"], ["GLM", "智谱 Z.AI"]]) {
+    const option = menu.getByRole("option", { name: new RegExp(family + ".*" + vendor) });
+    await expect(option.locator("img")).toHaveAttribute("title", vendor + " 厂商标识");
   }
-  for (const [name, file] of [["豆包", "doubao.png"], ["DeepSeek", "deepseek.svg"], ["Grok", "grok.jpg"]]) {
+  for (const [name, file] of [["GPT", "openai.svg"], ["GLM", "z-ai.svg"], ["豆包", "doubao.png"], ["DeepSeek", "deepseek.svg"], ["Grok", "grok.jpg"]]) {
     const mark = menu.getByRole("option", { name: new RegExp(name) }).locator("img");
     await expect(mark).toHaveAttribute("src", "/brands/" + file);
     expect(await mark.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
@@ -185,6 +186,7 @@ test("复制部署命令包括启动前的配置步骤", async ({ page, context 
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await page.getByRole("button", { name: "复制命令" }).click();
+  await expect(page.locator("#open-source")).toContainText("Docker 默认部署 V2.0");
   const commands = await page.evaluate(() => navigator.clipboard.readText());
   expect(commands.split("\n").slice(-2)).toEqual(["vi etc/config.yaml", "docker compose up -d"]);
   expect((await page.locator(".term pre").innerText()).replace(/^\$ /gm, "").trim()).toBe(commands);

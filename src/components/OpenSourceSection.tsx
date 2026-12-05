@@ -32,11 +32,12 @@ export function OpenSourceSection() {
         <Reveal as="div" className="oss">
           <div>
             <h2 className="h2">
-              配置后
+              V2.0
               <br />
               私有部署
             </h2>
-            <ul className="repos">
+            <p>Docker 默认部署 V2.0；V3 仍在开发预览中。</p>
+            <ul className="repos" aria-label="开源仓库">
               <li>
                 <a href="https://github.com/mylxsw/aidea">
                   <svg>
