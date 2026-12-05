@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 test("模型能力与双视角共享状态", async ({ page }) => {
   await page.goto("/");
   const win = page.locator(".win"),
@@ -70,23 +70,22 @@ test("兼容文件在原路径按字节提供", async ({ request }) => {
     "terms-user.html",
     "zhihuiguo.html",
   ]) {
+    expect(readFileSync("dist/" + path)).toEqual(
+      readFileSync("public/" + path),
+    );
     const response = await request.get("/" + path);
     expect(response.ok()).toBeTruthy();
     expect(await response.body()).toEqual(readFileSync("public/" + path));
   }
 });
 
-test("页脚备案链接与旧下载入口", async ({ page }) => {
-  const legacy = readFileSync("dist/app-download/index.html", "utf8");
-  expect(legacy).toContain(
-    '<meta http-equiv="refresh" content="0;url=/#download">',
+test("官网构建排除独立下载站，保留 V1 外链和备案链接", async ({ page }) => {
+  expect(existsSync("dist/app-download")).toBe(false);
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "V1 旧版" })).toHaveAttribute(
+    "href",
+    "https://aidea.aicode.cc/v1.html",
   );
-  expect(legacy).toContain('href="/#download"');
-  await page.goto("/app-download/");
-  await expect(page).toHaveURL(/\/#download$/);
-  await expect(
-    page.getByRole("heading", { name: "V2.0 现行版" }),
-  ).toBeInViewport();
   await expect(
     page
       .getByRole("contentinfo")

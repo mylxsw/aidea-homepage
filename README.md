@@ -39,6 +39,29 @@ npm test
 - `public/` 保存三个兼容页面和 Apple Universal Links 配置。
 - `tests/` 保存 Playwright 生产预览测试。
 
-将 `dist/` 的全部内容（含隐藏目录）上传至静态服务器的站点根目录。首页使用根路径资源。配置服务器直接提供三个 HTML 页面及 `/.well-known/apple-app-site-association`，后者应通过 HTTPS 返回原始文件、HTTP 200 和 `application/json`。部署时保留线上独立维护的历史入口。
+## 合并构建产物到 iaas
 
-旧二维码和分享链接访问 `/app-download/` 时，由该目录的静态入口跳转至 `/#download`。
+`ai.aicode.cc` 官网对应 `iaas` 仓库 `dev` 分支的 `server/aliyun-docker/aidea/aidea-download/webroot/`。其中 `app-download/` 是 `aidea.aicode.cc` 的独立站点根目录，包含 `v1.html`，由 iaas 维护。官网的「V1 旧版」直接链接至 `https://aidea.aicode.cc/v1.html`。
+
+在本项目根目录执行以下命令。默认两个仓库位于同一父目录；其他布局可先将 `IAAS_REPO` 设为 iaas 本地检出路径。
+
+```sh
+(
+  set -eu
+  iaas_repo=${IAAS_REPO:-../iaas}
+  webroot="$iaas_repo/server/aliyun-docker/aidea/aidea-download/webroot"
+  test "$(git -C "$iaas_repo" branch --show-current)" = dev
+  test -d "$webroot/app-download"
+  npm run build
+  test ! -e dist/app-download
+
+  rsync -r --checksum --itemize-changes \
+    --exclude='/app-download/' \
+    --include='/index.html' --include='/assets/***' \
+    --include='/privacy-policy.html' --include='/terms-user.html' --include='/zhihuiguo.html' \
+    --include='/.well-known/' --include='/.well-known/apple-app-site-association' \
+    --exclude='*' dist/ "$webroot/"
+)
+```
+
+该命令仅将列出的官网文件合并进本地 webroot。目标中已有的其他页面、独立站点及其他 `.well-known/` 文件均会保留。Apple Universal Links 配置应通过 HTTPS 在原路径返回 HTTP 200 和 `application/json`。
