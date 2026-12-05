@@ -4,7 +4,7 @@ const icons: Record<string, string> = {
   claude: "claude-116.webp",
   grok: "grok-116.webp",
   gemini: "gemini-116.webp",
-  doubao: "doubao-76.webp",
+  doubao: "doubao.png",
   qwen: "qwen-80.webp",
   kimi: "kimi-116.webp",
   openrouter: "openrouter-116.webp",

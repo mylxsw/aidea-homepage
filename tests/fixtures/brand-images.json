@@ -28,13 +28,6 @@
     "size": 116
   },
   {
-    "source": "/brands/doubao.png",
-    "sourceSHA256": "a8dfeb4bda3ac5fd75e91af410996dbfb46a395a79a830079d2f42dcb45baecb",
-    "file": "doubao-76.webp",
-    "sha256": "5f5acf2ef28086265ef453f7c2affb4fda2e2a93a1e89ac2c27b93dfa46f654a",
-    "size": 76
-  },
-  {
     "source": "/brands/gemini.png",
     "sourceSHA256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
     "file": "gemini-116.webp",

@@ -5,6 +5,11 @@ import assets from "./fixtures/brand-images.json" with { type: "json" };
 
 test("品牌原件与候选文件保持已审查字节，透明度、颜色及轮廓一致", async ({ page, request }) => {
   await page.goto("/");
+  // Pin the entire official PNG, including its embedded Display P3 profile.
+  const doubao = await request.get("/brands/doubao.png");
+  expect(createHash("sha256").update(await doubao.body()).digest("hex")).toBe(
+    "a8dfeb4bda3ac5fd75e91af410996dbfb46a395a79a830079d2f42dcb45baecb",
+  );
   for (const { source, sourceSHA256, file, sha256, size } of assets) {
     const derivative = "/brands/" + file;
     for (const [url, digest] of [[source, sourceSHA256], [derivative, sha256]]) {
@@ -126,7 +131,7 @@ test.describe("3× 图位", () => {
           const file = new URL(img.currentSrc).pathname.split("/").pop()!;
           // These three upstream sources are smaller than the largest grid cell at 3×.
           const nativeSizes: Record<string, number> = {
-            "doubao-76.webp": 76, "qwen-80.webp": 80, "minimax-32.webp": 32,
+            "doubao.png": 76, "qwen-80.webp": 80, "minimax-32.webp": 32,
           };
           if (img.naturalWidth < Math.min(target, nativeSizes[file] ?? Infinity)) shortfalls.push(file);
         }
