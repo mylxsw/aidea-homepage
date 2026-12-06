@@ -1,26 +1,22 @@
 import { Reveal } from "./Reveal";
-import { useLayoutEffect, useState } from "react";
-import { platforms, detectPlatform, releaseUrl, v1Url } from "../data/platforms";
-export function DownloadSection({
-  wechat,
-  onGuide,
-}: {
-  wechat: boolean;
-  onGuide: (trigger: HTMLAnchorElement) => void;
-}) {
+import { useEffect, useState } from "react";
+import { platforms, detectPlatform, releaseUrl, v1Url, v2Url } from "../data/platforms";
+export function DownloadSection({ detail = false }: { detail?: boolean }) {
   const [os, setOS] = useState("web");
-  useLayoutEffect(() => setOS(detectPlatform()), []);
+  useEffect(() => setOS(detectPlatform()), []);
   return (
     <section className="sec" id="download">
       <div className="wrap dl">
         <Reveal as="div" className="dl-head">
-          <h2 className="h2">V2.0 现行版</h2>
-          <span className="state">
-            <i className="dp"></i>V3 开发中
-          </span>
+          <h2 className="h2">{detail ? "下载 V2.0" : <a href={v2Url}>V2.0 现行版</a>}</h2>
+          {!detail && (
+            <span className="state">
+              <i className="dp"></i>V3 开发中
+            </span>
+          )}
         </Reveal>
         <Reveal as="div" className="">
-          <div className="tabs" role="tablist" aria-label="平台">
+          <div id="dl-tabs" className="tabs" role="tablist" aria-label="平台">
             {platforms.map((p, i) => (
               <button
                 key={p.id}
@@ -70,19 +66,10 @@ export function DownloadSection({
               <code>{p.file}</code>
               {!p.href ? (
                 <button type="button" className="btn" disabled>
-                  暂无下载
+                  {detail ? "即将发布" : "暂无下载"}
                 </button>
               ) : (
-                <a
-                  className="btn btn-p"
-                  href={p.href}
-                  onClick={(e) => {
-                    if (p.id !== "web" && wechat) {
-                      e.preventDefault();
-                      onGuide(e.currentTarget);
-                    }
-                  }}
-                >
+                <a className="btn btn-p" href={p.href} data-native={p.id === "web" ? undefined : ""}>
                   <svg>
                     <use href={p.id === "web" ? "#i-ext" : "#i-down"} />
                   </svg>
@@ -92,19 +79,19 @@ export function DownloadSection({
             </div>
           ))}
           <div className="dl-more">
-            <a href="/download">所有平台与安装说明</a>
+            {!detail && <a href="/download">所有平台与安装说明</a>}
             <a href={releaseUrl}>
-              GitHub Releases
+              {detail ? "GitHub Release 2.0.0" : "GitHub Releases"}
               <svg>
                 <use href="#i-ext" />
               </svg>
             </a>
-            <a href={v1Url}>
-              V1 旧版
-              <svg>
-                <use href="#i-ext" />
-              </svg>
-            </a>
+            {!detail && (
+              <>
+                <a href={v2Url}>V2.0 详情</a>
+                <a href={v1Url}>V1 旧版</a>
+              </>
+            )}
           </div>
         </Reveal>
       </div>

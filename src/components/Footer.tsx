@@ -1,4 +1,6 @@
-export function Footer() {
+import { CopyButton } from "./CopyButton";
+
+export function Footer({ interactive = false }: { interactive?: boolean }) {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
@@ -17,6 +19,12 @@ export function Footer() {
           <a href="https://github.com/mylxsw/aidea">GitHub</a>
         </nav>
         <small className="foot-meta">
+          {interactive && (
+            <CopyButton value="x-prometheus" label="复制微信号 x-prometheus" className="wxid">
+              微信交流 <code>x-prometheus</code>
+            </CopyButton>
+          )}
+          <a href="https://github.com/mylxsw/aidea/blob/main/LICENSE">MIT</a>
           <span>© 2026 AIdea</span>
           <a href="https://beian.miit.gov.cn/">鲁ICP备14009006号-1</a>
         </small>

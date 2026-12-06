@@ -12,6 +12,8 @@
 - [AIdea 是什么](https://aidea.gulu.ai/about)
 - [常见问题](https://aidea.gulu.ai/faq)
 - [版本状态](https://aidea.gulu.ai/versions)
+- [V2.0 多模型 AI 聊天](https://aidea.gulu.ai/v2)
+- [V1.0 历史归档](https://aidea.gulu.ai/v1)
 - [V2.0 下载与平台](https://aidea.gulu.ai/download)
 - [V2.0 私有部署](https://aidea.gulu.ai/self-host)
 - [隐私政策](https://aidea.gulu.ai/privacy-policy.html)
@@ -23,4 +25,3 @@
 - [AIdea 服务端](https://github.com/mylxsw/aidea-server)
 - [Docker Compose 部署仓库](https://github.com/mylxsw/aidea-docker)
 - [Gulu AI 工作室](https://gulu.ai/)
-- [V1 历史下载](https://aidea.aicode.cc/v1.html)

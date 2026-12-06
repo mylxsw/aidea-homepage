@@ -79,12 +79,12 @@ test("兼容文件在原路径按字节提供", async ({ request }) => {
   }
 });
 
-test("官网构建排除独立下载站，保留 V1 外链和备案链接", async ({ page }) => {
+test("官网构建排除独立下载站，提供 V1 归档入口和备案链接", async ({ page }) => {
   expect(existsSync("dist/app-download")).toBe(false);
   await page.goto("/");
   await expect(page.getByRole("link", { name: "V1 旧版" })).toHaveAttribute(
     "href",
-    "https://aidea.aicode.cc/v1.html",
+    "/v1",
   );
   await expect(
     page

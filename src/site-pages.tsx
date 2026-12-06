@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Footer } from "./components/Footer";
 import { commands } from "./components/OpenSourceSection";
-import { platforms, releaseUrl, v1Url, webUrl } from "./data/platforms";
+import { platforms, releaseUrl, v1Url, v2Url, webUrl } from "./data/platforms";
 
 export const siteUrl = "https://aidea.gulu.ai";
 const studioUrl = "https://gulu.ai/";
@@ -27,7 +27,7 @@ const faq = [
   { question: "AIdea 支持哪些平台？", answer: platformSummary },
   { question: "AIdea 可以私有部署吗？", answer: "可以。V2.0 提供 Docker Compose 部署方案。运行前需修改服务端配置，并准备要使用的模型服务凭据。模型服务及其费用取决于你选择的供应商。" },
   { question: "AIdea 和 Gulu AI 是什么关系？", answer: brandSummary + brandLookup },
-  { question: "在哪里下载 AIdea V1？", answer: "V1 仍可从 AIdea 的独立历史下载站获取。新安装建议先查看 V2.0 的平台和安装说明。" },
+  { question: "在哪里下载 AIdea V1？", answer: "V1 历史归档页提供界面截图、1.0.15 安装包与 v1.x 源码。新安装建议先查看 V2.0 的平台和安装说明。" },
 ];
 
 export const docsLinks = [
@@ -109,7 +109,7 @@ const versions = [
     id: "v2",
     title: "V2.0 · 已发布",
     description: platformSummary + "服务端可通过 Docker Compose 私有部署。",
-    links: [["/download", "下载 V2.0"], [releaseUrl, "查看 2.0.0 发布记录"]],
+    links: [[v2Url, "V2.0 详情"], ["/download", "下载 V2.0"], [releaseUrl, "查看 2.0.0 发布记录"]],
   },
   {
     id: "v3",
@@ -120,8 +120,8 @@ const versions = [
   {
     id: "v1",
     title: "V1 · 历史版本",
-    description: "独立下载站提供 V1 历史安装包。中国大陆 App Store 暂无 V1 下载。",
-    links: [[v1Url, "前往 V1 历史下载站"]],
+    description: "V1 归档页提供历史安装包。中国大陆 App Store 暂无 V1 下载。",
+    links: [[v1Url, "前往 V1 历史归档"]],
   },
 ];
 

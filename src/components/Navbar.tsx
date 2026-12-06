@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
-export function Navbar() {
+import { VersionMenu, type Version } from "./VersionMenu";
+
+export function Navbar({ page = "home" }: { page?: "home" | Version }) {
+  const home = page === "home" ? "" : "/";
   const [stuck, setStuck] = useState(false);
   useEffect(() => {
     const scroll = () => setStuck(window.scrollY > 8);
@@ -10,8 +13,7 @@ export function Navbar() {
   function toggleTheme() {
     const root = document.documentElement;
     const current =
-      root.dataset.theme ??
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     const next = current === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
@@ -23,21 +25,24 @@ export function Navbar() {
   return (
     <header className={stuck ? "nav stuck" : "nav"} id="nav">
       <div className="wrap nav-in">
-        <a className="brand" href="#top" aria-label="AIdea 首页">
+        <a className="brand" href={home || "#top"} aria-label="AIdea 首页">
           <img className="logo" src="/brands/aidea-168.webp" alt="" />
-          AIdea
+          <span>AIdea</span>
         </a>
         <nav className="nav-links" aria-label="主导航">
-          <a href="#features">能力</a>
-          <a href="#open-source">开源</a>
-          <a href="#download">下载</a>
+          <a className="nl" href={home + "#features"}>
+            能力
+          </a>
+          <a className="nl" href={home + "#open-source"}>
+            开源
+          </a>
+          <a className="nl" href={home + "#download"}>
+            下载
+          </a>
+          <VersionMenu current={page === "home" ? undefined : page} />
         </nav>
         <div className="nav-end">
-          <a
-            className="ib"
-            href="https://github.com/mylxsw/aidea"
-            aria-label="GitHub"
-          >
+          <a className="ib gh" href="https://github.com/mylxsw/aidea" aria-label="GitHub">
             <svg>
               <use href="#i-github" />
             </svg>

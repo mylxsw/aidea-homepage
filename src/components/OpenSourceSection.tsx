@@ -1,31 +1,8 @@
 import { Reveal } from "./Reveal";
-import { useState, useEffect, useRef } from "react";
+import { CopyButton } from "./CopyButton";
 export const commands = "git clone https://github.com/mylxsw/aidea-docker.git\ncd aidea-docker\nvi etc/config.yaml\ndocker compose up -d";
 
 export function OpenSourceSection() {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(commands);
-    } catch {
-      // Older browsers and HTTP previews expose only the synchronous copy event.
-      const write = (event: ClipboardEvent) => {
-        event.clipboardData?.setData("text/plain", commands);
-        event.preventDefault();
-      };
-      document.addEventListener("copy", write);
-      try {
-        if (!document.execCommand("copy")) return;
-      } finally {
-        document.removeEventListener("copy", write);
-      }
-    }
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(false), 1600);
-  }
   return (
     <section className="sec" id="open-source">
       <div className="wrap">
@@ -94,19 +71,7 @@ export function OpenSourceSection() {
                 <i></i>
               </span>
               <a className="tt" href="https://github.com/mylxsw/aidea-docker#使用说明">部署说明 ↗</a>
-              <button
-                className={copied ? "ib copy done" : "ib copy"}
-                type="button"
-                aria-label="复制命令"
-                onClick={copy}
-              >
-                <svg className="cp">
-                  <use href="#i-copy" />
-                </svg>
-                <svg className="ok">
-                  <use href="#i-check" />
-                </svg>
-              </button>
+              <CopyButton value={commands} label="复制命令" />
             </div>
             <pre>
               <code>

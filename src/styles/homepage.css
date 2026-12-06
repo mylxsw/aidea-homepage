@@ -24,6 +24,8 @@
   --press: rgba(17, 18, 19, 0.07);
   --seg: rgba(17, 18, 19, 0.04);
   --acc: #0a9f6b;
+  --arc: #8b8e94;
+  --arc-soft: rgba(17, 18, 19, 0.04);
   --acc-fg: #067a52;
   --acc-soft: rgba(10, 159, 107, 0.085);
   --acc-line: rgba(10, 159, 107, 0.3);
@@ -68,6 +70,8 @@
     --press: rgba(255, 255, 255, 0.08);
     --seg: rgba(255, 255, 255, 0.04);
     --acc: #34d399;
+    --arc: #7d8087;
+    --arc-soft: rgba(255, 255, 255, 0.04);
     --acc-fg: #5fe0ae;
     --acc-soft: rgba(52, 211, 153, 0.1);
     --acc-line: rgba(52, 211, 153, 0.32);
@@ -108,6 +112,8 @@
   --press: rgba(255, 255, 255, 0.08);
   --seg: rgba(255, 255, 255, 0.04);
   --acc: #34d399;
+  --arc: #7d8087;
+  --arc-soft: rgba(255, 255, 255, 0.04);
   --acc-fg: #5fe0ae;
   --acc-soft: rgba(52, 211, 153, 0.1);
   --acc-line: rgba(52, 211, 153, 0.32);
@@ -260,6 +266,23 @@ svg {
   padding: 1.25px;
 }
 
+.dv,
+.da {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+}
+.dv {
+  background: var(--acc);
+  box-shadow:
+    0 0 0 3px var(--acc-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.da {
+  border: 1.5px solid var(--arc);
+}
+
 /* buttons */
 .btn {
   display: inline-flex;
@@ -375,10 +398,12 @@ svg {
   height: 26px;
 }
 .nav-links {
+  align-items: center;
   display: flex;
   gap: 2px;
 }
-.nav-links a {
+.nl {
+  white-space: nowrap;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 14px;
@@ -387,9 +412,179 @@ svg {
     color 0.2s,
     background-color 0.2s;
 }
-.nav-links a:hover {
+.nl:hover {
   color: var(--fg);
   background: var(--hover);
+}
+.vm {
+  position: relative;
+}
+.vm-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--fg-2);
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.vm-btn:hover,
+.vm.open .vm-btn {
+  color: var(--fg);
+  background: var(--hover);
+}
+.vm-chev {
+  width: 14px;
+  height: 14px;
+  color: var(--fg-3);
+  stroke-width: 1.8;
+  transition:
+    transform 0.3s var(--ease),
+    color 0.2s;
+}
+.vm-btn:hover .vm-chev,
+.vm.open .vm-chev {
+  color: var(--fg-2);
+}
+.vm.open .vm-chev {
+  transform: rotate(180deg);
+}
+/* on /v2 and /v1: brighter label + a 4px dot in the version's colour */
+.vm[data-cur] .vm-btn {
+  color: var(--fg);
+  font-weight: 500;
+}
+.vm-l {
+  position: relative;
+}
+.vm[data-cur] .vm-l::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.vm[data-cur="v1"] .vm-l::after {
+  background: var(--arc);
+}
+.vm-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -4px; /* item glyphs line up with the trigger label */
+  z-index: 60;
+  width: 216px;
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--raise);
+  box-shadow:
+    0 0 0 1px var(--line-2),
+    var(--sh-2),
+    var(--hi);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(var(--vm-dx, 0px), -4px, 0) scale(0.98);
+  transform-origin: calc(30px - var(--vm-dx, 0px)) 0;
+  transition:
+    opacity 0.16s,
+    transform 0.24s var(--ease),
+    visibility 0s 0.24s;
+}
+.vm.open .vm-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(var(--vm-dx, 0px), 0, 0);
+  transition:
+    opacity 0.16s,
+    transform 0.28s var(--ease),
+    visibility 0s;
+}
+.vm-menu:focus {
+  outline: none;
+}
+/* hover bridge over the gap, so moving down never closes the menu */
+.vm-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 10px;
+}
+.vm-i {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px 0 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--fg);
+  transition: background-color 0.15s;
+}
+.vm-i:hover,
+.vm-i:focus-visible {
+  background: var(--hover);
+}
+.vm-i:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--acc-line);
+}
+.vm-i[aria-current="page"] {
+  background: var(--press);
+}
+.vm-i .dv,
+.vm-i .da {
+  width: 10px;
+  height: 10px;
+}
+.vm-i b {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+}
+.vm-tag {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg-3);
+  background: var(--arc-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vm-tag.live {
+  color: var(--acc-fg);
+  background: var(--acc-soft);
+  box-shadow: none;
+}
+.vm-ck {
+  width: 14px;
+  height: 14px;
+  color: var(--acc);
+  stroke-width: 2.2;
+  opacity: 0;
+}
+.vm-i[aria-current="page"] .vm-ck {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .vm-i {
+    height: 46px;
+  }
 }
 .nav-end {
   margin-left: auto;
@@ -470,6 +665,15 @@ h1 span {
   display: flex;
   gap: 12px;
   justify-content: center;
+}
+
+/* Reserve the scaled desktop preview before the first ResizeObserver measurement. */
+@supports (scale: calc(1px / 1px)) {
+  .hero > .wrap:has(> .stage) { container-type: inline-size; }
+  .stage {
+    --s: min(1, calc(100cqw / 1120px));
+    --ps: min(1, calc(100cqw / 352px));
+  }
 }
 
 /* stage */
@@ -2547,6 +2751,7 @@ h1 span {
   gap: 4px 12px;
   color: var(--fg-3);
 }
+.wxid:hover,
 .foot-meta a:hover,
 .foot nav a:hover {
   color: var(--fg);
@@ -2635,7 +2840,9 @@ h1 span {
   .wrap {
     padding: 0 16px;
   }
-  .nav-links {
+  .nav-in { gap: 14px; }
+  .nav-end .btn { margin-left: 4px; }
+  .nl {
     display: none;
   }
   .hero {
@@ -2745,6 +2952,8 @@ h1 span {
   .pnl .btn {
     width: 100%;
   }
+}
+@media (max-width: 900px) {
   .foot-in {
     flex-wrap: wrap;
     gap: 14px 24px;
@@ -2886,3 +3095,43 @@ img.logo {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
+
+/* Copyable WeChat ID */
+.wxid {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--fg-3);
+  transition: color 0.2s;
+}
+.wxid code {
+  font-size: 12.5px;
+}
+.wxid svg {
+  width: 13px;
+  height: 13px;
+}
+.wxid .ok,
+.wxid.done .cp {
+  display: none;
+}
+.wxid.done .ok {
+  display: block;
+  color: var(--acc);
+}
+@media (max-width: 420px) {
+  .nav-end .gh {
+    display: none;
+  }
+  .foot-in {
+    font-size: 12.5px;
+  }
+}
+/* Keep the app icon at the narrowest widths. */
+@media (max-width: 359px) {
+  .nav .brand span {
+    display: none;
+  }
+}
+.nav .logo, .foot .logo { border-radius: 20%; }

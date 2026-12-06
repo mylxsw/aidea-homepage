@@ -5,7 +5,7 @@ import { useWorkspace } from "./useWorkspace";
 export function HeroStage() {
   const state = useWorkspace();
   const stage = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(1120);
+  const [width, setWidth] = useState<number | null>(null);
   const [choice, setChoice] = useState<"mobile" | "desktop" | null>(null);
   useLayoutEffect(() => {
     const el = stage.current!;
@@ -15,8 +15,8 @@ export function HeroStage() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  const mode = choice ?? (width < 620 ? "mobile" : "desktop");
-  const scale = {
+  const mode = choice ?? (width !== null && width < 620 ? "mobile" : "desktop");
+  const scale = width === null ? undefined : {
     "--s": Math.min(1, width / 1120),
     "--ps": Math.min(1, width / 352),
   } as CSSProperties;

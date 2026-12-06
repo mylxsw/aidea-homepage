@@ -1,5 +1,5 @@
 const canonical = "https://aidea.gulu.ai";
-const mirrorPages = new Set(["/", "/about", "/faq", "/versions", "/download", "/self-host"]);
+const mirrorPages = new Set(["/", "/about", "/faq", "/versions", "/download", "/self-host", "/v1", "/v2"]);
 const legacyPublicPaths = new Map([
   ["/llms.txt", "/llms.txt"],
   ["/sitemap.xml", "/sitemap.xml"],

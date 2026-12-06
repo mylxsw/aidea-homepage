@@ -1,6 +1,6 @@
 # AIdea 官网
 
-AIdea V3 开发预览及 V2.0 下载入口。使用 React 19、TypeScript、Vite 8 和 npm，构建时将首页和产品说明渲染成静态 HTML，首页加载后保留交互。
+AIdea V3 开发预览及 V2.0 下载入口。使用 React 19、TypeScript、Vite 8 和 npm，构建时将首页和产品说明渲染成静态 HTML，首页、`/v2` 和 `/v1` 加载后保留交互。
 
 ## 本地开发
 
@@ -69,4 +69,4 @@ npx wrangler pages deploy dist --project-name aidea-homepage --branch main
 
 ### 独立下载站
 
-`aidea.aicode.cc` 单独维护，官网构建只包含链接及旧路径跳转。官网「V1 旧版」指向 `https://aidea.aicode.cc/v1.html`；`public/_redirects` 将 `/app-download` 及其子路径转到下载站。历史上的 iaas webroot 与 rsync 流程属于旧源。
+`aidea.aicode.cc` 单独维护，官网构建只包含链接及旧路径跳转。官网「V1 旧版」指向站内归档页 `/v1`；`public/_redirects` 将 `/app-download` 及其子路径转到下载站。历史上的 iaas webroot 与 rsync 流程属于旧源。

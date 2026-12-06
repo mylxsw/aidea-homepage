@@ -61,7 +61,7 @@ test("首页载入后保留互动且 React 没有重新生成页面", async ({ p
 test("爬虫文件、分享图和 404 构建结果", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   const urls = Array.from((await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
-  expect(urls).toEqual(["/", "/about", "/faq", "/versions", "/download", "/self-host", "/privacy-policy.html", "/terms-user.html", "/zhihuiguo.html"].map((path) => canonical + path));
+  expect(urls).toEqual(["/", "/about", "/faq", "/versions", "/download", "/self-host", "/v2", "/v1", "/privacy-policy.html", "/terms-user.html", "/zhihuiguo.html"].map((path) => canonical + path));
   for (const url of urls) expect((await request.get(new URL(url).pathname)).status()).toBe(200);
 
   const robots = await request.get("/robots.txt");
@@ -82,6 +82,10 @@ test("只跳转旧镜像页面和 www 别名，保留 query 与旧客户端路�
   });
   for (const [url, path] of [
     ["https://ai.aicode.cc/?x=%E4%B8%AD&x=2", "/?x=%E4%B8%AD&x=2"],
+    ["https://ai.aicode.cc/v2?x=1", "/v2?x=1"],
+    ["https://ai.aicode.cc/v2.html?x=1", "/v2?x=1"],
+    ["https://ai.aicode.cc/v1?x=1", "/v1?x=1"],
+    ["https://ai.aicode.cc/v1.html?x=1", "/v1?x=1"],
     ["https://ai.aicode.cc/about.html?x=1", "/about?x=1"],
     ["https://ai.aicode.cc/llms.txt?x=1", "/llms.txt?x=1"],
     ["https://ai.aicode.cc/sitemap.xml", "/sitemap.xml"],
