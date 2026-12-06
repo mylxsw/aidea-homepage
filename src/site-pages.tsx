@@ -7,6 +7,14 @@ export const siteUrl = "https://aidea.gulu.ai";
 const studioUrl = "https://gulu.ai/";
 const repoUrl = "https://github.com/mylxsw/aidea";
 const dockerUrl = repoUrl + "-docker";
+const dockerGuideUrl = dockerUrl + "#使用说明";
+const v2ServerGuide = repoUrl + "-server/blob/v2.x/docs/deploy.md";
+const downloadTitle = "下载 AIdea V2.0";
+const versionsTitle = "AIdea 版本状态";
+const versionsDescription = "V2.0 已发布，V3 仍在开发中。查看 V2.0 发布记录、V3 交互演示和 V1 历史下载。";
+const selfHostTitle = "私有部署 AIdea";
+const selfHostDescription = "使用 Docker Compose 部署 AIdea V2.0。在启动前配置服务端、模型供应商和服务凭据。";
+const selfHostSections = ["部署 V2.0", "官方部署文档与源码"];
 const versionSummary = "V2.0 已发布，V3 仍在开发中。";
 const productSummary = "AIdea 是 Gulu AI 的开源 AI 应用，提供多模型聊天和图像生成，支持 Docker 私有部署。";
 const platformSummary = "V2.0 提供 macOS、Windows 和 Android 安装包，也可使用 Web 版。iOS 暂无公开安装包。";
@@ -96,6 +104,27 @@ const installNotes: Record<string, string> = {
   ios: "暂无公开安装包，可在浏览器中使用 Web 版。",
 };
 
+const versions = [
+  {
+    id: "v2",
+    title: "V2.0 · 已发布",
+    description: platformSummary + "服务端可通过 Docker Compose 私有部署。",
+    links: [["/download", "下载 V2.0"], [releaseUrl, "查看 2.0.0 发布记录"]],
+  },
+  {
+    id: "v3",
+    title: "V3 · 开发中",
+    description: "官网展示了个人 AI Agent 的桌面和移动端界面，包括模型切换、任务流程、记忆和角色。当前展示为交互演示，暂无 V3 安装包或部署镜像。",
+    links: [["/#top", "体验官网演示"], [repoUrl, "在 GitHub 关注项目"]],
+  },
+  {
+    id: "v1",
+    title: "V1 · 历史版本",
+    description: "独立下载站提供 V1 历史安装包。中国大陆 App Store 暂无 V1 下载。",
+    links: [[v1Url, "前往 V1 历史下载站"]],
+  },
+];
+
 export const sitePages: SitePage[] = [
   {
     path: "/about",
@@ -141,24 +170,38 @@ export const sitePages: SitePage[] = [
   },
   {
     path: "/versions",
-    title: "AIdea 版本状态",
-    description: versionSummary + "查看 V2.0 发布记录、V3 交互演示和 V1 历史下载。",
-    body: (
-      <>
-        <h2>V2.0 · 已发布</h2>
-        <p>{platformSummary}服务端可通过 Docker Compose 私有部署。</p>
-        <p className="docs-actions"><a href="/download">下载 V2.0</a><a href={releaseUrl}>查看 2.0.0 发布记录</a></p>
-        <h2>V3 · 开发中</h2>
-        <p>官网展示了个人 AI Agent 的桌面和移动端界面，包括模型切换、任务流程、记忆和角色。当前展示为交互演示，暂无 V3 安装包或部署镜像。</p>
-        <p className="docs-actions"><a href="/#top">体验官网演示</a><a href={repoUrl}>在 GitHub 关注项目</a></p>
-        <h2>V1 · 历史版本</h2>
-        <p>已有 V1 用户可以从<a href={v1Url}>独立下载站</a>获取历史安装包。</p>
-      </>
-    ),
+    title: versionsTitle,
+    description: versionsDescription,
+    body: versions.map(({ id, title, description, links }) => (
+      <section id={id} key={id}>
+        <h2>{title}</h2>
+        <p>{description}</p>
+        <p className="docs-actions">
+          {links.map(([href, label]) => <a href={href} key={href}>{label}</a>)}
+        </p>
+      </section>
+    )),
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: versionsTitle,
+      description: versionsDescription,
+      url: siteUrl + "/versions",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: versions.map(({ id, title, description }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: title,
+          description,
+          url: siteUrl + "/versions#" + id,
+        })),
+      },
+    },
   },
   {
     path: "/download",
-    title: "下载 AIdea V2.0",
+    title: downloadTitle,
     description: platformSummary,
     body: (
       <>
@@ -176,26 +219,51 @@ export const sitePages: SitePage[] = [
         <p className="docs-actions"><a href={releaseUrl}>GitHub 发布页</a><a href={v1Url}>V1 历史下载</a><a href="/versions">V3 开发状态</a></p>
       </>
     ),
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: downloadTitle,
+      description: platformSummary,
+      url: siteUrl + "/download",
+      mainEntity: {
+        ...application,
+        publisher: organization,
+        downloadUrl: platforms.filter(({ id }) => id !== "web").flatMap(({ href }) => href ? [href] : []),
+      },
+      potentialAction: { "@type": "ViewAction", target: webUrl },
+    },
   },
   {
     path: "/self-host",
-    title: "私有部署 AIdea",
-    description: "使用 Docker Compose 部署 AIdea V2.0。在启动前配置服务端、模型供应商和服务凭据。",
+    title: selfHostTitle,
+    description: selfHostDescription,
     body: (
       <>
-        <h2>部署 V2.0</h2>
+        <h2>{selfHostSections[0]}</h2>
         <p>在服务器上安装 Docker 和 Docker Compose。准备计划使用的模型供应商凭据，克隆部署仓库后编辑 <code>etc/config.yaml</code>。如果只想先测试 GPT 对话，可以按部署仓库说明配置 <code>openai-servers</code> 和 <code>openai-keys</code>。</p>
         <pre><code>{commands}</code></pre>
         <p>如果要对外提供服务，请使用自己的域名和证书，按上游文档设置 HTTPS。修改数据库或 Redis 密码时，也需要同步修改服务端配置。</p>
-        <h2>官方部署文档与源码</h2>
+        <h2>{selfHostSections[1]}</h2>
         <ul>
-          <li><a href={dockerUrl + "#使用说明"}>Docker Compose 部署说明</a></li>
-          <li><a href={repoUrl + "-server/blob/main/docs/deploy.md"}>服务端依赖与配置指南</a></li>
+          <li><a href={dockerGuideUrl}>Docker Compose 部署说明</a></li>
+          <li><a href={v2ServerGuide}>服务端依赖与配置指南</a></li>
           <li><a href={repoUrl}>AIdea 客户端仓库</a></li>
         </ul>
         <p>V3 仍在开发中。参见<a href="/versions">版本状态</a>。</p>
       </>
     ),
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: selfHostTitle,
+      description: selfHostDescription,
+      url: siteUrl + "/self-host",
+      mainEntityOfPage: siteUrl + "/self-host",
+      about: { "@type": "SoftwareApplication", "@id": application["@id"], name: application.name, softwareVersion: application.softwareVersion },
+      articleSection: selfHostSections,
+      dependencies: "Docker 和 Docker Compose",
+      isBasedOn: [dockerGuideUrl, v2ServerGuide],
+    },
   },
 ];
 

@@ -10,6 +10,7 @@ function head(page: typeof homePage, noindex = false) {
   return renderToStaticMarkup(
     <>
       <title>{title}</title>
+      {page === homePage && <meta name="msvalidate.01" content="4E241B20B43A78091B7EC8F47F72B83A" />}
       <meta name="description" content={page.description} />
       {noindex ? <meta name="robots" content="noindex" /> : <>
         <link rel="canonical" href={url} />
