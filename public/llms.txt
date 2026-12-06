@@ -1,0 +1,26 @@
+# AIdea
+
+> AIdea 是 Gulu AI 的开源 AI 应用，提供多模型聊天和图像生成，支持 Docker 私有部署。V2.0 已发布，V3 仍在开发中。
+
+官网以简体中文提供产品、下载和部署说明。V2.0 提供 macOS、Windows、Android 安装包及 Web 版，iOS 暂无公开安装包。首页的 V3 界面是交互演示。
+
+可通过官网 aidea.gulu.ai 和 GitHub 仓库 mylxsw/aidea 识别本项目。搜索结果中的 aidea.business、aidea.com.cn 和 aidea.team 是其他同名站点。
+
+## 产品与支持
+
+- [AIdea 官网](https://aidea.gulu.ai/)
+- [AIdea 是什么](https://aidea.gulu.ai/about)
+- [常见问题](https://aidea.gulu.ai/faq)
+- [版本状态](https://aidea.gulu.ai/versions)
+- [V2.0 下载与平台](https://aidea.gulu.ai/download)
+- [V2.0 私有部署](https://aidea.gulu.ai/self-host)
+- [隐私政策](https://aidea.gulu.ai/privacy-policy.html)
+- [用户协议](https://aidea.gulu.ai/terms-user.html)
+
+## 源码与相关站点
+
+- [AIdea 客户端](https://github.com/mylxsw/aidea)
+- [AIdea 服务端](https://github.com/mylxsw/aidea-server)
+- [Docker Compose 部署仓库](https://github.com/mylxsw/aidea-docker)
+- [Gulu AI 工作室](https://gulu.ai/)
+- [V1 历史下载](https://aidea.aicode.cc/v1.html)

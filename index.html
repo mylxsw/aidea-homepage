@@ -6,11 +6,7 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <title>AIdea · 开源的个人 AI Agent</title>
-    <meta
-      name="description"
-      content="AIdea V3：开源的个人 AI Agent，开发中。现行版 V2.0 支持 macOS、Windows、Android 与 Web。"
-    />
+    <!--page-head-->
     <meta
       name="theme-color"
       content="#F8F8F6"
@@ -21,9 +17,6 @@
       content="#09090A"
       media="(prefers-color-scheme: dark)"
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="AIdea · 开源的个人 AI Agent" />
-    <meta property="og:description" content="V3 开发中 · 现行版 V2.0" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brands/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brands/apple-touch-180.png" />
     <script>
@@ -36,12 +29,11 @@
             localStorage.getItem("aidea-theme");
         } catch (e) {}
         if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
-        d.classList.add("js");
       })();
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

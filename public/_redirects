@@ -10,3 +10,7 @@
 /privacy-policy.html /privacy-policy 200
 /terms-user.html /terms-user 200
 /zhihuiguo.html /zhihuiguo 200
+/wechat-login / 200
+/wechat-login/* / 200
+/wechat-links / 200
+/wechat-links/* / 200

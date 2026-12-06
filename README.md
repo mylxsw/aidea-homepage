@@ -1,6 +1,6 @@
 # AIdea 官网
 
-AIdea V3 开发预览及 V2.0 下载入口。使用 React 19、TypeScript、Vite 8 和 npm，构建为可直接部署的静态站点。
+AIdea V3 开发预览及 V2.0 下载入口。使用 React 19、TypeScript、Vite 8 和 npm，构建时将首页和产品说明渲染成静态 HTML，首页加载后保留交互。
 
 ## 本地开发
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-通过 `?theme=dark` 或 `?theme=light` 预览主题，通过 `?wechat=1` 验证微信引导层及安装包下载拦截。
+说明页和完整 HTML 在构建后通过 `npm run preview` 访问。通过 `?theme=dark` 或 `?theme=light` 预览主题，通过 `?wechat=1` 验证微信引导层及安装包下载拦截。
 
 ## 构建和验证
 
@@ -32,7 +32,9 @@ npm test
 
 ## 目录
 
-- `index.html` 包含页面元数据、图标和首屏主题初始化脚本。
+- `index.html` 是页面模板，包含图标和首屏主题初始化脚本。
+- `src/site-pages.tsx` 保存产品说明、FAQ、页面元数据和结构化数据，`scripts/prerender.mjs` 生成页面、站点地图和 robots.txt。
+- `functions/_middleware.js` 处理旧官网镜像和 www 别名的跳转，发布时在仓库根目录运行 Wrangler。
 - `src/components/` 实现导航、共享工作区、能力演示、终端和下载引导。
 - `src/data/` 保存模型系列和厂商、演示记忆和下载平台数据。
 - `src/styles/` 保存主题、布局、动画和响应式样式。
@@ -41,7 +43,7 @@ npm test
 
 ## 发布到 Cloudflare Pages
 
-官网 `aidea.gulu.ai` 使用已有 Pages 项目 `aidea-homepage`，生产分支是 `main`，上传目录是仓库根目录下的 `dist/`。旧域名 `ai.aicode.cc` 仍绑定到该项目，供 V2 客户端使用 Universal Links 和法务页面。以下命令使用已登录且有该项目部署权限的 Wrangler。
+官网 `aidea.gulu.ai` 使用已有 Pages 项目 `aidea-homepage`，生产分支是 `main`，上传目录是仓库根目录下的 `dist/`。旧域名 `ai.aicode.cc` 的官网页面跳转到新域，V2 客户端使用的 Universal Links 和法务等兼容路径继续由原地址提供。以下命令使用已登录且有该项目部署权限的 Wrangler。
 
 ### 构建和预览
 

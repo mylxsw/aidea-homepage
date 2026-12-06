@@ -1,6 +1,6 @@
 import { Reveal } from "./Reveal";
 import { useState, useEffect, useRef } from "react";
-const commands = "git clone https://github.com/mylxsw/aidea-docker.git\ncd aidea-docker\nvi etc/config.yaml\ndocker compose up -d";
+export const commands = "git clone https://github.com/mylxsw/aidea-docker.git\ncd aidea-docker\nvi etc/config.yaml\ndocker compose up -d";
 
 export function OpenSourceSection() {
   const [copied, setCopied] = useState(false);
@@ -37,6 +37,7 @@ export function OpenSourceSection() {
               私有部署
             </h2>
             <p>Docker 默认部署 V2.0；V3 仍在开发预览中。</p>
+            <p><a className="docs-link" href="/self-host">查看部署步骤</a></p>
             <ul className="repos" aria-label="开源仓库">
               <li>
                 <a href="https://github.com/mylxsw/aidea">

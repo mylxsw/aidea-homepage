@@ -1,6 +1,6 @@
 import { Reveal } from "./Reveal";
-import { useState } from "react";
-import { platforms, detectPlatform } from "../data/platforms";
+import { useLayoutEffect, useState } from "react";
+import { platforms, detectPlatform, releaseUrl, v1Url } from "../data/platforms";
 export function DownloadSection({
   wechat,
   onGuide,
@@ -8,7 +8,8 @@ export function DownloadSection({
   wechat: boolean;
   onGuide: (trigger: HTMLAnchorElement) => void;
 }) {
-  const [os, setOS] = useState(detectPlatform);
+  const [os, setOS] = useState("web");
+  useLayoutEffect(() => setOS(detectPlatform()), []);
   return (
     <section className="sec" id="download">
       <div className="wrap dl">
@@ -67,19 +68,14 @@ export function DownloadSection({
                 <img className="logo" src="/brands/aidea-168.webp" alt="" />
               </span>
               <code>{p.file}</code>
-              {p.id === "ios" ? (
+              {!p.href ? (
                 <button type="button" className="btn" disabled>
                   暂无下载
                 </button>
               ) : (
                 <a
                   className="btn btn-p"
-                  href={
-                    p.id === "web"
-                      ? "https://app.aicode.cc/"
-                      : "https://github.com/mylxsw/aidea/releases/download/2.0.0/" +
-                        p.file
-                  }
+                  href={p.href}
                   onClick={(e) => {
                     if (p.id !== "web" && wechat) {
                       e.preventDefault();
@@ -96,13 +92,14 @@ export function DownloadSection({
             </div>
           ))}
           <div className="dl-more">
-            <a href="https://github.com/mylxsw/aidea/releases/tag/2.0.0">
+            <a href="/download">所有平台与安装说明</a>
+            <a href={releaseUrl}>
               GitHub Releases
               <svg>
                 <use href="#i-ext" />
               </svg>
             </a>
-            <a href="https://aidea.aicode.cc/v1.html">
+            <a href={v1Url}>
               V1 旧版
               <svg>
                 <use href="#i-ext" />

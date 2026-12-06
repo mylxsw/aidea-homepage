@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 export function Navbar() {
-  const [stuck, setStuck] = useState(window.scrollY > 8);
+  const [stuck, setStuck] = useState(false);
   useEffect(() => {
     const scroll = () => setStuck(window.scrollY > 8);
+    scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     return () => window.removeEventListener("scroll", scroll);
   }, []);
