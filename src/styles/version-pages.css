@@ -299,8 +299,3 @@ html:has(.wx) { overflow: hidden; }
   transform: translateY(-2px);
   box-shadow: 0 0 0 1px var(--line-2), var(--sh-2), var(--hi);
 }
-
-.foot { margin-top: 120px; }
-@media (max-width: 700px) {
-  .foot { margin-top: 96px; }
-}

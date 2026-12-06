@@ -2718,43 +2718,137 @@ h1 span {
 }
 
 /* footer */
-.foot {
-  margin-top: 160px;
+.ft {
+  --ft-dim: var(--fg-2);
+  --ft-bg: var(--well);
+  margin-top: clamp(80px, 9vw, 120px);
   border-top: 1px solid var(--line);
+  background: var(--ft-bg);
+  /* On pages shorter than the viewport the surface continues to the bottom edge. */
+  box-shadow: 0 50vh 0 50vh var(--ft-bg);
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 20px;
 }
-.foot-in {
+@supports (color: color-mix(in srgb, black, white)) {
+  .ft {
+    /* Keep the small print above 4.5:1 on the subtly tinted surface. */
+    --ft-dim: color-mix(in srgb, var(--fg-2) 65%, var(--fg-3));
+    --ft-bg: color-mix(in srgb, var(--fg) 2.5%, var(--bg));
+  }
+}
+.docs-content + .ft {
+  margin-top: 32px;
+}
+.ft-top {
+  display: grid;
+  /* Same 5 : 7 split and 64px gutter as the download section above. */
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 64px;
+  padding-block: 56px;
+}
+.ft-brand {
   display: flex;
   align-items: center;
-  gap: 28px;
-  min-height: 88px;
-  font-size: 13px;
-  color: var(--fg-3);
+  gap: 10px;
+  width: fit-content;
+  min-height: 32px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--fg);
 }
-.foot .brand {
-  font-size: 14px;
+.ft-brand .logo {
+  width: 24px;
+  height: 24px;
+}
+.ft-tag {
+  /* An attribution line (<small>, never <p>: version pages ship no paragraphs).
+     32px brand row + 6px + 20px line: it centres on the second link row. */
+  display: block;
+  margin-top: 6px;
+  font-size: inherit;
+  color: var(--ft-dim);
+}
+.ft-tag a {
+  color: var(--fg-2);
+  text-decoration: underline 1px var(--line-3);
+  text-underline-offset: 0.3em;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.ft-tag a:hover {
+  color: var(--fg);
+  text-decoration-color: currentColor;
+}
+.ft-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.ft-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  /* Wider hit area and focus ring; the text itself stays on the column edge. */
+  padding-inline: 6px;
+  margin-inline: -6px;
+  transition: color 0.2s;
+}
+.ft-legal a {
+  color: var(--ft-dim);
+}
+.ft-nav a:hover {
+  color: var(--fg);
+}
+.ft-ext {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.8;
+  color: var(--fg-3);
+  transition:
+    transform 0.25s var(--ease),
+    color 0.2s;
+}
+.ft-nav a:hover .ft-ext {
+  color: inherit;
+  transform: translate(1px, -1px);
+}
+.ft-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-block: 20px calc(28px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ft-dim);
+  font-variant-numeric: tabular-nums;
+}
+.ft-base small {
+  font-size: inherit;
+}
+.ft-base a {
+  transition: color 0.2s;
+}
+.ft-base a:hover {
   color: var(--fg-2);
 }
-.foot .logo {
-  width: 22px;
-  height: 22px;
+@media (max-width: 700px) {
+  .ft-top {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 48px 40px;
+  }
+  .ft-nav {
+    column-gap: 12px;
+  }
 }
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin-left: auto;
-}
-.foot-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  color: var(--fg-3);
-}
-.wxid:hover,
-.foot-meta a:hover,
-.foot nav a:hover {
-  color: var(--fg);
+@media (pointer: coarse) {
+  .ft-nav a {
+    min-height: 40px;
+  }
 }
 
 /* wechat */
@@ -2953,24 +3047,6 @@ h1 span {
     width: 100%;
   }
 }
-@media (max-width: 900px) {
-  .foot-in {
-    flex-wrap: wrap;
-    gap: 14px 24px;
-    padding-top: 28px;
-    padding-bottom: 28px;
-  }
-  .foot nav {
-    margin-left: 0;
-    order: 3;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-  }
-  .foot small {
-    margin-left: auto;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -3082,50 +3158,9 @@ img.logo {
   margin-top: 0;
 }
 
-.product-summary {
-  margin-top: 72px;
-  line-height: 1.7;
-}
-.product-summary p {
-  max-width: 65ch;
-  margin: 8px 0;
-  color: var(--fg-2);
-}
-.product-summary a {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
-}
-
-/* Copyable WeChat ID */
-.wxid {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  color: var(--fg-3);
-  transition: color 0.2s;
-}
-.wxid code {
-  font-size: 12.5px;
-}
-.wxid svg {
-  width: 13px;
-  height: 13px;
-}
-.wxid .ok,
-.wxid.done .cp {
-  display: none;
-}
-.wxid.done .ok {
-  display: block;
-  color: var(--acc);
-}
 @media (max-width: 420px) {
   .nav-end .gh {
     display: none;
-  }
-  .foot-in {
-    font-size: 12.5px;
   }
 }
 /* Keep the app icon at the narrowest widths. */
@@ -3134,4 +3169,4 @@ img.logo {
     display: none;
   }
 }
-.nav .logo, .foot .logo { border-radius: 20%; }
+.nav .logo { border-radius: 20%; }

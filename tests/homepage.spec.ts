@@ -187,6 +187,7 @@ test("复制部署命令包括启动前的配置步骤", async ({ page, context 
   await page.goto("/");
   await page.getByRole("button", { name: "复制命令" }).click();
   await expect(page.locator("#open-source")).toContainText("Docker 默认部署 V2.0");
+  await expect(page.locator("#open-source").getByText("MIT", { exact: true })).toBeVisible();
   const commands = await page.evaluate(() => navigator.clipboard.readText());
   expect(commands.split("\n").slice(-2)).toEqual(["vi etc/config.yaml", "docker compose up -d"]);
   expect((await page.locator(".term pre").innerText()).replace(/^\$ /gm, "").trim()).toBe(commands);

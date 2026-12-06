@@ -1,16 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 
 export function CopyButton({
   value,
   label,
-  className = "ib copy",
-  children,
 }: {
   value: string;
   label: string;
-  className?: string;
-  children?: ReactNode;
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -38,12 +34,11 @@ export function CopyButton({
   return (
     <button
       type="button"
-      className={className + (copied ? " done" : "")}
+      className={copied ? "ib copy done" : "ib copy"}
       aria-label={copied ? "已复制" : label}
       data-copy={value}
       onClick={copy}
     >
-      {children}
       <Icon name="copy" className="cp" />
       <Icon name="check" className="ok" />
     </button>

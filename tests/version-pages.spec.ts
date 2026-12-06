@@ -260,8 +260,6 @@ test("下载、源码、归档、复制与微信拦截", async ({ page, context 
       await page.getByRole("button", { name: "复制 git checkout " + revision }).click();
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("git checkout " + revision);
     }
-    await page.getByRole("button", { name: "复制微信号 x-prometheus" }).click();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("x-prometheus");
     if (path === "/v2") {
       await expect(page.locator(".stack .card")).toHaveCount(4);
       await expect(page.locator(".src-r a")).toHaveCount(4);

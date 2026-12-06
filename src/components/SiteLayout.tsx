@@ -40,7 +40,7 @@ export function SiteLayout({ page, children }: { page: "home" | Version; childre
       >
         <Navbar page={page} />
         <main id="top">{children}</main>
-        <Footer interactive />
+        <Footer />
       </div>
       {guide && <WeChatGuideModal onClose={() => setGuide(false)} />}
     </>

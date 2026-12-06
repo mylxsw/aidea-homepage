@@ -43,6 +43,68 @@ test("关闭脚本仍有首页正文、独立说明页和规范网址", async ({
   }
 });
 
+test.describe("预渲染页脚", () => {
+  test.use({ javaScriptEnabled: false });
+
+  const groups = {
+    产品: [
+      ["V2.0 介绍", "/v2"], ["V1.0 归档", "/v1"],
+      ["下载", "/download"], ["私有部署", "/self-host"],
+    ],
+    了解: [
+      ["关于 AIdea", "/about"], ["常见问题", "/faq"],
+      ["版本状态", "/versions"], ["GitHub", "https://github.com/mylxsw/aidea"],
+    ],
+    条款: [
+      ["隐私政策", "/privacy-policy.html"], ["用户协议", "/terms-user.html"], ["智慧果", "/zhihuiguo.html"],
+    ],
+  };
+
+  for (const path of ["/", "/v2", "/v1", "/about", "/faq", "/versions", "/download", "/self-host", "/404.html"]) {
+    test(path + " 无脚本可用，明暗主题和四种宽度均无横向溢出", async ({ page }) => {
+      await page.goto(path);
+      const footer = page.getByRole("contentinfo");
+      const nav = footer.getByRole("navigation", { name: "页脚" });
+      await expect(footer).toBeVisible();
+      await expect(footer.getByRole("link", { name: "AIdea", exact: true })).toHaveAttribute("href", "/");
+      await expect(footer.getByRole("link", { name: "Gulu AI" })).toHaveAttribute("href", "https://gulu.ai/");
+      await expect(footer.getByRole("link", { name: "鲁ICP备14009006号-1" })).toHaveAttribute("href", "https://beian.miit.gov.cn/");
+      await expect(footer).toContainText("© 2026 AIdea");
+      await expect(footer).not.toContainText(/微信交流|x-prometheus|MIT/);
+      await expect(footer.locator("p, button")).toHaveCount(0);
+      await expect(nav.getByRole("list")).toHaveCount(3);
+      for (const [name, links] of Object.entries(groups)) {
+        const anchors = nav.getByRole("list", { name }).getByRole("link");
+        expect(await anchors.evaluateAll(items => items.map(a => [a.textContent, a.getAttribute("href")]))).toEqual(links);
+      }
+      if (path === "/") await expect(page.locator(".product-summary")).toHaveCount(0);
+
+      for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ colorScheme });
+        for (const width of [1440, 768, 390, 320]) {
+          await test.step(colorScheme + " " + width + "px", async () => {
+            await page.setViewportSize({ width, height: 900 });
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+            const columns = await nav.getByRole("list").evaluateAll(items => items.map(item => {
+              const { x, y, right } = item.getBoundingClientRect();
+              return { x, y, right };
+            }));
+            expect(columns[0].y).toBe(columns[1].y);
+            expect(columns[1].y).toBe(columns[2].y);
+            expect(columns[0].right).toBeLessThanOrEqual(columns[1].x);
+            expect(columns[1].right).toBeLessThanOrEqual(columns[2].x);
+            const clipped = await footer.getByRole("link").evaluateAll(items => items.filter(item => {
+              const { left, right } = item.getBoundingClientRect();
+              return left < 0 || right > document.documentElement.clientWidth;
+            }).map(item => item.textContent));
+            expect(clipped).toEqual([]);
+          });
+        }
+      }
+    });
+  }
+});
+
 test("首页载入后保留互动且 React 没有重新生成页面", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
