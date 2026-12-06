@@ -41,7 +41,7 @@ npm test
 
 ## 发布到 Cloudflare Pages
 
-官网 `ai.aicode.cc` 使用已有 Pages 项目 `aidea-homepage`，生产分支是 `main`，上传目录是仓库根目录下的 `dist/`。以下命令使用已登录且有该项目部署权限的 Wrangler。
+官网 `aidea.gulu.ai` 使用已有 Pages 项目 `aidea-homepage`，生产分支是 `main`，上传目录是仓库根目录下的 `dist/`。旧域名 `ai.aicode.cc` 仍绑定到该项目，供 V2 客户端使用 Universal Links 和法务页面。以下命令使用已登录且有该项目部署权限的 Wrangler。
 
 ### 构建和预览
 
@@ -63,7 +63,7 @@ npx wrangler pages deploy dist --project-name aidea-homepage --branch release-pr
 npx wrangler pages deploy dist --project-name aidea-homepage --branch main
 ```
 
-在 `https://ai.aicode.cc` 复核上述路径。需要回退时，在 Cloudflare 控制台进入 **Workers & Pages → aidea-homepage → Deployments**，找到上一个已验证的 **Production** 部署，在操作菜单选择 **Rollback to this deployment** 并确认，然后复核生产域名。[Pages 上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [回退说明](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+在 `https://aidea.gulu.ai` 复核上述路径。需要回退时，在 Cloudflare 控制台进入 **Workers & Pages → aidea-homepage → Deployments**，找到上一个已验证的 **Production** 部署，在操作菜单选择 **Rollback to this deployment** 并确认，然后复核生产域名。[Pages 上传说明](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [回退说明](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 ### 独立下载站
 
