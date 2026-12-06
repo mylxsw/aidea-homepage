@@ -260,6 +260,14 @@
 }
 
 /* source + self-host panel */
+.source-snapshot {
+  margin: 0;
+}
+.source-snapshot figcaption {
+  margin: 4px 0;
+  color: #c9cbcf;
+  font-size: 13px;
+}
 .src {
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   row-gap: 44px;

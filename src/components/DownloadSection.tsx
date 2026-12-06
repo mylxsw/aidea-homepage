@@ -66,7 +66,7 @@ export function DownloadSection({ detail = false }: { detail?: boolean }) {
               <code>{p.file}</code>
               {!p.href ? (
                 <button type="button" className="btn" disabled>
-                  {detail ? "即将发布" : "暂无下载"}
+                  暂无下载
                 </button>
               ) : (
                 <a className="btn btn-p" href={p.href} data-native={p.id === "web" ? undefined : ""}>

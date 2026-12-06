@@ -19,7 +19,7 @@ const modes = [
 ];
 const release = "https://github.com/mylxsw/aidea/releases/download/1.0.15/";
 const packages = [
-  { name: "iPhone", icon: "phone", file: "App Store", href: "https://apps.apple.com/app/id6448968676" },
+  { name: "iPhone", icon: "phone", file: "App Store（非中国大陆区）", href: "https://apps.apple.com/app/id6448968676" },
   ...[
     ["Android", "android", "android.apk"],
     ["macOS", "apple", "macos.dmg"],

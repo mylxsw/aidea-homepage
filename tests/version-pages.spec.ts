@@ -228,6 +228,28 @@ test("截图舞台、响应式 sprite、高清观看室与焦点", async ({ page
   await mobile.close();
 });
 
+test("原生关闭观看室恢复滚动和背景原有的 inert 状态", async ({ page }) => {
+  await page.goto("/v1");
+  const content = page.locator(".site-content");
+  const opener = page.getByRole("button", { name: "放大查看亮色主题截图" });
+  await page.evaluate(() => { document.documentElement.style.overflow = "auto"; });
+  for (const wasInert of [false, true]) {
+    // Simulate an existing background lock immediately before the gallery opens.
+    await opener.evaluate((button, locked) => {
+      button.closest<HTMLElement>(".site-content")!.inert = locked;
+      (button as HTMLButtonElement).click();
+    }, wasInert);
+    const dialog = page.locator("dialog");
+    await expect(dialog).toHaveAttribute("open", "");
+    await expect(content).toHaveJSProperty("inert", true);
+    await dialog.evaluate((element) => element.close());
+    await expect(dialog).toHaveCount(0);
+    await expect(content).toHaveJSProperty("inert", wasInert);
+    expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("auto");
+    if (!wasInert) await expect(opener).toBeFocused();
+  }
+});
+
 test("下载、源码、归档、复制与微信拦截", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   for (const path of ["/v2", "/v1"]) {
@@ -244,11 +266,17 @@ test("下载、源码、归档、复制与微信拦截", async ({ page, context 
       await expect(page.locator(".stack .card")).toHaveCount(4);
       await expect(page.locator(".src-r a")).toHaveCount(4);
       await expect(page.locator('.repos a[href*="/blob/v2.x/docs/"]')).toHaveCount(2);
+      await expect(page.getByRole("figure", { name: "源码快照" }).locator("code")).toContainText("git checkout 2.0.1");
+      await expect(page.getByRole("link", { name: "GitHub Release 2.0.0" })).toHaveAttribute(
+        "href", "https://github.com/mylxsw/aidea/releases/tag/2.0.0",
+      );
       await downloadTabs(page).getByRole("tab", { name: "iOS" }).click();
-      await expect(page.getByRole("button", { name: "即将发布" })).toBeDisabled();
+      await expect(page.getByRole("button", { name: "暂无下载" })).toBeDisabled();
       await expect(page.locator("#p-ios")).toContainText("暂未上架 App Store");
       await downloadTabs(page).getByRole("tab", { name: "macOS" }).click();
     } else {
+      await expect(page.locator(".arc li").filter({ hasText: "iPhone" }).locator("code"))
+        .toHaveText("App Store（非中国大陆区）");
       const hrefs = await page
         .locator(".arc a")
         .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
@@ -331,6 +359,22 @@ for (const path of ["/v2", "/v2.html", "/v1", "/v1.html"]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("版本页 HTML 预加载对应的水合模块和静态依赖", async ({ page }) => {
+  const manifest = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
+  for (const version of ["V1", "V2"]) {
+    const keys = new Set(["src/pages/" + version + "Page.tsx"]);
+    for (const key of keys) {
+      for (const dependency of manifest[key].imports ?? []) keys.add(dependency);
+    }
+    const html = readFileSync("dist/" + version.toLowerCase() + ".html", "utf8");
+    const urls = await page.evaluate(markup => {
+      const head = new DOMParser().parseFromString(markup, "text/html").head;
+      return Array.from(head.querySelectorAll('link[rel="modulepreload"][crossorigin]'), link => link.getAttribute("href"));
+    }, html);
+    expect(urls.sort()).toEqual([...keys].map(key => "/" + manifest[key].file).sort());
+  }
+});
 
 test("截图哈希、预算、缓存与爬虫入口", async ({ request }) => {
   const files = readdirSync("dist/assets").filter((name) => /^v[12]-.*\.(avif|webp)$/.test(name));

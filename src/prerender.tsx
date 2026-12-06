@@ -63,7 +63,7 @@ function head(page: typeof homePage, noindex = false) {
   );
 }
 
-export function renderFiles(template: string, stylesFor: (entry: string) => string[]) {
+export function renderFiles(template: string, assetsFor: (entry: string) => { styles: string[]; modules: string[] }) {
   const staticTemplate = template.replace(/<script\b[^>]*\btype="module"[^>]*><\/script>/, "");
   const fill = (html: string, metadata: string, content: string) =>
     html.replace("<!--page-head-->", () => metadata).replace("<!--app-html-->", () => content);
@@ -72,14 +72,17 @@ export function renderFiles(template: string, stylesFor: (entry: string) => stri
   return {
     "index.html": fill(template, head(homePage), renderToString(<App />)),
     ...Object.fromEntries(versionPages.map(page => {
-      const css = stylesFor("src/pages/" + page.name + ".tsx");
+      const { styles, modules } = assetsFor("src/pages/" + page.name + ".tsx");
       const schema = {
         "@context": "https://schema.org", "@type": "WebPage",
         url: siteUrl + page.path, name: page.title, description: page.description,
         mainEntity: { "@type": "SoftwareApplication", name: "AIdea", softwareVersion: page.version, applicationCategory: "UtilitiesApplication" },
       };
-      const styles = css.map(file => '<link rel="stylesheet" href="/' + file + '">').join("\n");
-      return [page.path.slice(1) + ".html", fill(template.replace("</head>", styles + "</head>"),
+      const links = renderToStaticMarkup(<>
+        {styles.map(file => <link key={file} rel="stylesheet" href={"/" + file} />)}
+        {modules.map(file => <link key={file} rel="modulepreload" href={"/" + file} crossOrigin="anonymous" />)}
+      </>);
+      return [page.path.slice(1) + ".html", fill(template.replace("</head>", links + "</head>"),
         head({ ...page, schema }), renderToString(page.body))];
     })),
     ...Object.fromEntries(sitePages.map((page) => [

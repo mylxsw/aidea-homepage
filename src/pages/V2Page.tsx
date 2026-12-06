@@ -70,7 +70,10 @@ function SourcePanel() {
           <div className="src-l">
             <div className="cmds">
               <CheckoutCommand revision="v2.x" />
-              <CheckoutCommand revision="2.0.1" />
+              <figure className="source-snapshot">
+                <figcaption>源码快照</figcaption>
+                <CheckoutCommand revision="2.0.1" />
+              </figure>
             </div>
             <ul className="repos" aria-label="源码与部署">
               {["aidea", "aidea-server", "aidea-docker"].map((name) => {

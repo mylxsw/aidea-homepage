@@ -10,24 +10,26 @@ try {
   });
   const { renderFiles } = await import(pathToFileURL(output + "/prerender.js"));
   const template = await readFile("dist/index.html", "utf8");
-  // Include the async route's CSS before first paint, including shared chunks.
+  // Traverse static imports only. Each version page preloads its own hydration graph.
   const manifest = JSON.parse(await readFile("dist/.vite/manifest.json", "utf8"));
-  function stylesFor(entry) {
+  function assetsFor(entry) {
     const styles = new Set();
+    const modules = new Set();
     const visited = new Set();
     function visit(key) {
       if (visited.has(key)) return;
       visited.add(key);
       const chunk = manifest[key];
+      modules.add(chunk.file);
       for (const dependency of chunk.imports ?? []) visit(dependency);
       for (const css of chunk.css ?? []) {
         if (!template.includes('href="/' + css + '"')) styles.add(css);
       }
     }
     visit(entry);
-    return [...styles];
+    return { styles: [...styles], modules: [...modules] };
   }
-  for (const [file, content] of Object.entries(renderFiles(template, stylesFor))) {
+  for (const [file, content] of Object.entries(renderFiles(template, assetsFor))) {
     await writeFile("dist/" + file, content);
   }
 } finally {

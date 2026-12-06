@@ -23,13 +23,14 @@ export function Lightbox({
   useLayoutEffect(() => {
     const element = dialog.current!;
     const content = trigger.closest<HTMLElement>(".site-content")!;
+    const wasInert = content.inert;
     const overflow = document.documentElement.style.overflow;
     element.showModal();
     content.inert = true;
     document.documentElement.style.overflow = "hidden";
     return () => {
       element.close();
-      content.inert = false;
+      content.inert = wasInert;
       document.documentElement.style.overflow = overflow;
       trigger.focus({ preventScroll: true });
     };
@@ -46,6 +47,7 @@ export function Lightbox({
       className={"lb" + (zoom ? " zoom" : "")}
       ref={dialog}
       aria-label="截图预览"
+      onClose={onClose}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
