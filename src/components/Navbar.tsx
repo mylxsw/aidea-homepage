@@ -47,6 +47,11 @@ export function Navbar({ page = "home" }: { page?: "home" | Version }) {
               <use href="#i-github" />
             </svg>
           </a>
+          <a className="ib gh" href="https://x.com/mylxsw" aria-label="X (@mylxsw)" title="X (@mylxsw)">
+            <svg>
+              <use href="#i-x-brand" />
+            </svg>
+          </a>
           <button
             className="ib"
             id="theme"

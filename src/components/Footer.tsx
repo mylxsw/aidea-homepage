@@ -18,6 +18,7 @@ const groups = [
       ["/faq", "常见问题"],
       ["/versions", "版本状态"],
       ["https://github.com/mylxsw/aidea", "GitHub"],
+      ["https://x.com/mylxsw", "X (@mylxsw)"],
     ],
   },
   {

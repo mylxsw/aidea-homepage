@@ -25,3 +25,4 @@
 - [AIdea 服务端](https://github.com/mylxsw/aidea-server)
 - [Docker Compose 部署仓库](https://github.com/mylxsw/aidea-docker)
 - [Gulu AI 工作室](https://gulu.ai/)
+- [X (@mylxsw)](https://x.com/mylxsw)

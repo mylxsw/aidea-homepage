@@ -67,6 +67,7 @@ const organization = {
   "@id": studioUrl + "#organization",
   name: "Gulu AI",
   url: studioUrl,
+  sameAs: ["https://github.com/mylxsw", "https://x.com/mylxsw"],
 };
 
 const application = {
@@ -115,7 +116,7 @@ const versions = [
     id: "v3",
     title: "V3 · 开发中",
     description: "官网展示了个人 AI Agent 的桌面和移动端界面，包括模型切换、任务流程、记忆和角色。当前展示为交互演示，暂无 V3 安装包或部署镜像。",
-    links: [["/#top", "体验官网演示"], [repoUrl, "在 GitHub 关注项目"]],
+    links: [["/#top", "体验官网演示"], [repoUrl, "在 GitHub 关注项目"], ["https://x.com/mylxsw", "在 X 关注 @mylxsw"]],
   },
   {
     id: "v1",
@@ -137,7 +138,7 @@ export const sitePages: SitePage[] = [
         <h2>现在可以使用哪个版本？</h2>
         <p>{versionSummary}你可以先<a href="/download">下载 V2.0</a>、使用 <a href={webUrl}>Web 版</a>，或用 <a href="/self-host">Docker 在自己的服务器部署</a>。首页展示了 V3 的模型切换、记忆和任务流程设计，进度见<a href="/versions">版本状态</a>。</p>
         <h2>AIdea 与 Gulu AI</h2>
-        <p>{brandSummary}<a href={studioUrl}>访问 Gulu AI 工作室</a>可查看同系列产品。<a href={repoUrl}>AIdea 客户端源代码</a>在 GitHub 公开。</p>
+        <p>{brandSummary}<a href={studioUrl}>访问 Gulu AI 工作室</a>可查看同系列产品。<a href={repoUrl}>AIdea 客户端源代码</a>在 GitHub 公开。想了解开发进展，可以在 X 上关注作者 <a href="https://x.com/mylxsw">@mylxsw</a>。</p>
         <p>{brandLookup}</p>
       </>
     ),

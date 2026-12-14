@@ -52,6 +52,7 @@ function head(page: typeof homePage, noindex = false) {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="AIdea 开源 AI 应用，V2.0 已发布，V3 开发中" />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:creator" content="@mylxsw" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={page.description} />
         <meta name="twitter:image" content={imageUrl} />

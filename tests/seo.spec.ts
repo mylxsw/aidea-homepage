@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { onRequest } from "../functions/_middleware.js";
 
 const canonical = "https://aidea.gulu.ai";
+const xUrl = "https://x.com/mylxsw";
 
 test("关闭脚本仍有首页正文、独立说明页和规范网址", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
@@ -13,8 +14,14 @@ test("关闭脚本仍有首页正文、独立说明页和规范网址", async ({
     await expect(page.locator('head meta[name="msvalidate.01"]'))
       .toHaveAttribute("content", "4E241B20B43A78091B7EC8F47F72B83A");
     const schemas = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(JSON.parse(schemas!)["@graph"].map((node: { "@type": string }) => node["@type"]))
+    const xLink = page.locator(".nav-end").getByRole("link", { name: "X (@mylxsw)" });
+    await expect(xLink).toHaveAttribute("href", xUrl);
+    await expect(xLink).toHaveAttribute("title", "X (@mylxsw)");
+    await expect(xLink.locator("use")).toHaveAttribute("href", "#i-x-brand");
+    const graph = JSON.parse(schemas!)["@graph"];
+    expect(graph.map((node: { "@type": string }) => node["@type"]))
       .toEqual(["Organization", "SoftwareApplication"]);
+    expect(graph[0].sameAs).toEqual(["https://github.com/mylxsw", xUrl]);
 
     const pages = new Map([
       ["关于 AIdea", ["/about", "AIdea 是什么？"]],
@@ -54,6 +61,7 @@ test.describe("预渲染页脚", () => {
     了解: [
       ["关于 AIdea", "/about"], ["常见问题", "/faq"],
       ["版本状态", "/versions"], ["GitHub", "https://github.com/mylxsw/aidea"],
+      ["X (@mylxsw)", xUrl],
     ],
     条款: [
       ["隐私政策", "/privacy-policy.html"], ["用户协议", "/terms-user.html"], ["智慧果", "/zhihuiguo.html"],
@@ -63,6 +71,9 @@ test.describe("预渲染页脚", () => {
   for (const path of ["/", "/v2", "/v1", "/about", "/faq", "/versions", "/download", "/self-host", "/404.html"]) {
     test(path + " 无脚本可用，明暗主题和四种宽度均无横向溢出", async ({ page }) => {
       await page.goto(path);
+      const creator = page.locator('meta[name="twitter:creator"]');
+      if (path === "/404.html") await expect(creator).toHaveCount(0);
+      else await expect(creator).toHaveAttribute("content", "@mylxsw");
       const footer = page.getByRole("contentinfo");
       const nav = footer.getByRole("navigation", { name: "页脚" });
       await expect(footer).toBeVisible();
@@ -129,7 +140,9 @@ test("爬虫文件、分享图和 404 构建结果", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(await robots.text()).toContain("Sitemap: " + canonical + "/sitemap.xml");
   const llms = await request.get("/llms.txt");
-  expect(await llms.text()).toContain(canonical + "/faq");
+  const llmsText = await llms.text();
+  expect(llmsText).toContain(canonical + "/faq");
+  expect(llmsText).toContain(`[X (@mylxsw)](${xUrl})`);
   const image = await request.get("/og/aidea.png");
   expect(image.headers()["content-type"]).toBe("image/png");
   const png = await image.body();

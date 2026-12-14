@@ -56,7 +56,9 @@ for (const path of routes) {
     await button.press("ArrowUp");
     await expect(items.last()).toBeFocused();
     await page.keyboard.press("Tab");
-    await expect(page.locator(".nav-end .gh")).toBeFocused();
+    await expect(page.locator('.nav-end [aria-label="GitHub"]')).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.locator('.nav-end [aria-label="X (@mylxsw)"]')).toBeFocused();
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.press("Space");
     await expect(items.first()).toBeFocused();
@@ -142,7 +144,8 @@ test.describe("触屏导航", () => {
           expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(46);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         await expect(page.locator(".nl").first()).toBeVisible({ visible: width > 700 });
-        await expect(page.locator(".nav-end .gh")).toBeVisible({ visible: width > 420 });
+        for (const label of ["GitHub", "X (@mylxsw)"])
+          await expect(page.locator(`.nav-end [aria-label="${label}"]`)).toBeVisible({ visible: width > 420 });
         await expect(page.locator(".nav .brand span")).toBeVisible({ visible: width > 359 });
         // Keep the menu open across a breakpoint to exercise live repositioning.
         await page.setViewportSize({ width: 320, height: 844 });
