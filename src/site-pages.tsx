@@ -67,7 +67,13 @@ const organization = {
   "@id": studioUrl + "#organization",
   name: "Gulu AI",
   url: studioUrl,
-  sameAs: ["https://github.com/mylxsw", "https://x.com/mylxsw"],
+  founder: {
+    "@type": "Person",
+    name: "mylxsw",
+    alternateName: "@mylxsw",
+    url: "https://github.com/mylxsw",
+    sameAs: ["https://github.com/mylxsw", "https://x.com/mylxsw"],
+  },
 };
 
 const application = {

@@ -128,7 +128,7 @@ test.describe("触屏导航", () => {
   for (const path of routes)
     test(path + " 触屏目标与浮层夹取", async ({ page }) => {
       await page.goto(path);
-      for (const width of [768, 390, 360, 320]) {
+      for (const width of [768, 421, 420, 390, 360, 320]) {
         await page.setViewportSize({ width, height: 844 });
         const button = menuButton(page);
         await button.dispatchEvent("pointerover", { pointerType: "touch" });
@@ -147,6 +147,19 @@ test.describe("触屏导航", () => {
         for (const label of ["GitHub", "X (@mylxsw)"])
           await expect(page.locator(`.nav-end [aria-label="${label}"]`)).toBeVisible({ visible: width > 420 });
         await expect(page.locator(".nav .brand span")).toBeVisible({ visible: width > 359 });
+        if (width === 420 || width === 421) {
+          const items = page.locator(".nav .brand, .nav .vm-btn, .nav-end > :visible");
+          const boxes = await items.evaluateAll(nodes => nodes.map(node => {
+            const { left, right } = node.getBoundingClientRect();
+            return { left, right };
+          }));
+          let previousRight = 0;
+          for (const { left, right } of boxes) {
+            expect(left).toBeGreaterThanOrEqual(previousRight);
+            expect(right).toBeLessThanOrEqual(width);
+            previousRight = right;
+          }
+        }
         // Keep the menu open across a breakpoint to exercise live repositioning.
         await page.setViewportSize({ width: 320, height: 844 });
         await expect

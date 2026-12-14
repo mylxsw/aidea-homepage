@@ -21,7 +21,14 @@ test("关闭脚本仍有首页正文、独立说明页和规范网址", async ({
     const graph = JSON.parse(schemas!)["@graph"];
     expect(graph.map((node: { "@type": string }) => node["@type"]))
       .toEqual(["Organization", "SoftwareApplication"]);
-    expect(graph[0].sameAs).toEqual(["https://github.com/mylxsw", xUrl]);
+    expect(graph[0]).not.toHaveProperty("sameAs");
+    expect(graph[0].founder).toEqual({
+      "@type": "Person",
+      name: "mylxsw",
+      alternateName: "@mylxsw",
+      url: "https://github.com/mylxsw",
+      sameAs: ["https://github.com/mylxsw", xUrl],
+    });
 
     const pages = new Map([
       ["关于 AIdea", ["/about", "AIdea 是什么？"]],
